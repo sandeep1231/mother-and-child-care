@@ -1,0 +1,149 @@
+@if (doctor(); as doctor) {
+  <section class="profile-hero" [class.profile-hero--child]="doctor.speciality === 'child-health'">
+    <div class="container">
+      <app-breadcrumbs [items]="breadcrumbs()" />
+      <div class="row g-5 align-items-center">
+        <div class="col-md-5 col-lg-4">
+          <app-portrait [doctor]="doctor" />
+        </div>
+        <div class="col-md-7 col-lg-8">
+          @if (title(); as t) {
+            <p class="eyebrow">{{ t.value | loc }}</p>
+          }
+          <h1 class="display-title profile-hero__name">{{ doctor.name }}</h1>
+          @if (qualifications(); as q) {
+            <p class="profile-hero__quals">{{ q.value | loc }}</p>
+          }
+          @if (summary(); as s) {
+            <p class="lead-text">{{ s.value | loc }}</p>
+          }
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-primary btn-lg" routerLink="/contact">
+              <app-icon name="chat-heart" /> {{ 'common.enquire' | t }}
+            </a>
+            <a
+              class="btn btn-outline-primary btn-lg"
+              [routerLink]="
+                doctor.speciality === 'womens-health' ? '/womens-health' : '/child-health'
+              "
+            >
+              {{
+                (doctor.speciality === 'womens-health' ? 'home.exploreWomen' : 'home.exploreChild')
+                  | t
+              }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          @if (biography(); as bio) {
+            <div class="profile-block">
+              <h2 class="profile-block__title">{{ 'doctor.biography' | t }}</h2>
+              @for (p of bio.value; track $index) {
+                <p>{{ p | loc }}</p>
+              }
+            </div>
+          }
+
+          @if (expertise(); as ex) {
+            <div class="profile-block">
+              <h2 class="profile-block__title">{{ 'doctor.expertise' | t }}</h2>
+              <ul class="expertise">
+                @for (item of ex.value; track $index) {
+                  <li><app-icon name="check2-circle" /> {{ item | loc }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (areas().length) {
+            <div class="profile-block">
+              <p class="eyebrow">{{ 'doctor.areasEyebrow' | t }}</p>
+              <h2 class="profile-block__title">
+                {{ 'doctor.areasTitle' | t: { name: doctor.name } }}
+              </h2>
+              <div class="areas">
+                @for (topic of areas(); track topic.id) {
+                  <app-topic-card [topic]="topic" />
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <aside class="col-lg-5">
+          <dl class="facts">
+            @if (qualifications(); as q) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.qualifications' | t }}</dt>
+                <dd>{{ q.value | loc }}</dd>
+              </div>
+            }
+            @if (experience(); as e) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.experience' | t }}</dt>
+                <dd>{{ e.value | loc }}</dd>
+              </div>
+            }
+            @if (affiliations().length) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.affiliations' | t }}</dt>
+                <dd>
+                  <ul class="list-unstyled mb-0 d-grid gap-1">
+                    @for (a of affiliations(); track $index) {
+                      <li>{{ a.label | loc }}</li>
+                    }
+                  </ul>
+                </dd>
+              </div>
+            }
+            @if (languages(); as l) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.languages' | t }}</dt>
+                <dd>{{ l.value | loc }}</dd>
+              </div>
+            }
+            @if (registration(); as r) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.registration' | t }}</dt>
+                <dd>{{ r.value }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="enquire">
+            <h2 class="h4">{{ 'doctor.contactTitle' | t }}</h2>
+            <p class="text-muted-soft">{{ 'doctor.contactText' | t: { name: doctor.name } }}</p>
+            <app-contact-actions />
+            <a class="link-arrow mt-3" routerLink="/contact"
+              >{{ 'common.contactClinic' | t }} <app-icon name="arrow-right"
+            /></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  @if (other().length) {
+    <section class="section section--cream">
+      <div class="container">
+        <h2 class="section-title mb-4">{{ 'doctor.otherDoctor' | t }}</h2>
+        <div class="row">
+          @for (d of other(); track d.slug) {
+            <div class="col-xl-7">
+              <app-doctor-card [doctor]="d" />
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else {
+  <app-not-found [standalone]="false" />
+}

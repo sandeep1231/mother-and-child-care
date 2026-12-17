@@ -1,0 +1,85 @@
+@use 'tokens' as *;
+
+.faq {
+  border-top: 1px solid $line;
+}
+
+.faq__item {
+  border-bottom: 1px solid $line;
+}
+
+.faq__heading {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+
+:host-context(html[lang='or']) .faq__heading {
+  font-family: $font-odia;
+}
+
+.faq__trigger {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0.25rem;
+  border: 0;
+  background: none;
+  color: $charcoal;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: $teal;
+  }
+}
+
+.faq__sign {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: $sage-soft;
+  color: $teal;
+  font-size: 0.85rem;
+  transition:
+    transform 0.3s $ease,
+    background-color 0.3s $ease;
+}
+
+.is-open .faq__sign {
+  transform: rotate(180deg);
+  background: $teal;
+  color: $white;
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s $ease;
+}
+
+.is-open .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+  padding-inline: 0.25rem;
+  color: $muted;
+
+  p {
+    max-width: 46rem;
+  }
+}
+
+.is-open .faq__panel-inner {
+  padding-bottom: 1.25rem;
+}

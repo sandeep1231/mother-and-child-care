@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 680" fill="none" role="img" aria-labelledby="mc-title">
+  <title id="mc-title">Line illustration of a mother holding her baby</title>
+  <defs>
+    <linearGradient id="mc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8F0EB"/>
+      <stop offset="1" stop-color="#F7E7E4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="560" height="680" fill="url(#mc-bg)"/>
+
+  <!-- soft background forms -->
+  <circle cx="402" cy="176" r="118" fill="#E8B4B0" fill-opacity="0.45"/>
+  <circle cx="96" cy="560" r="120" fill="#A6C4B5" fill-opacity="0.35"/>
+  <path d="M0 610 C 140 560 300 640 560 590 L560 680 L0 680 Z" fill="#FAF7F3" fill-opacity="0.7"/>
+
+  <!-- leaf sprig -->
+  <g stroke="#245D57" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M470 600 C 468 540 480 500 505 462"/>
+    <path d="M472 560 C 448 548 440 530 444 510 C 462 518 472 536 472 560 Z" fill="#A6C4B5" fill-opacity="0.6"/>
+    <path d="M478 520 C 496 504 516 502 530 508 C 520 524 500 530 478 520 Z" fill="#A6C4B5" fill-opacity="0.6"/>
+    <path d="M490 488 C 478 470 478 452 486 440 C 500 452 500 470 490 488 Z" fill="#A6C4B5" fill-opacity="0.6"/>
+  </g>
+
+  <!-- mother's garment (soft fill under the line drawing) -->
+  <path d="M132 640 C 132 470 170 344 262 324 C 318 312 362 336 386 384 L 430 470 C 380 520 300 540 220 520 L 196 640 Z" fill="#FAF7F3" fill-opacity="0.85"/>
+
+  <g stroke="#245D57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head, bun and hairline -->
+    <circle cx="262" cy="214" r="62" fill="#FAF7F3"/>
+    <circle cx="300" cy="146" r="22" fill="#245D57"/>
+    <path d="M201 224 C 194 170 232 148 268 150 C 304 152 328 176 324 212 C 304 188 268 180 236 196 C 220 204 208 214 201 224 Z" fill="#245D57"/>
+    <!-- closed eye looking down, soft smile -->
+    <path d="M276 228 q 10 8 20 0"/>
+    <path d="M280 254 q 8 5 16 0"/>
+    <!-- neck -->
+    <path d="M246 276 L 244 326"/>
+    <path d="M282 274 L 286 322"/>
+    <!-- shoulders, back and embrace -->
+    <path d="M132 640 C 132 470 170 344 262 324 C 318 312 362 336 386 384"/>
+    <!-- saree drape -->
+    <path d="M300 318 C 262 380 226 452 214 540" stroke-opacity="0.45"/>
+    <!-- cradling arm -->
+    <path d="M190 470 C 236 548 368 560 444 470"/>
+  </g>
+
+  <!-- baby: swaddle and head -->
+  <path d="M226 470 C 262 430 340 404 400 420 C 426 428 440 452 430 470 C 380 500 300 506 236 488 Z" fill="#E8B4B0" fill-opacity="0.75" stroke="#245D57" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M268 470 C 300 456 340 450 372 454" stroke="#245D57" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+  <circle cx="404" cy="420" r="46" fill="#FAF7F3" stroke="#245D57" stroke-width="4"/>
+  <path d="M386 418 q 7 6 14 0" stroke="#245D57" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M412 414 q 7 6 14 0" stroke="#245D57" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M400 440 q 6 4 12 0" stroke="#245D57" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="382" cy="432" r="6" fill="#E8B4B0"/>
+  <circle cx="430" cy="430" r="6" fill="#E8B4B0"/>
+  <path d="M396 376 c 4 -10 14 -12 20 -6" stroke="#245D57" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- a small heart between them -->
+  <path d="M346 300 c -8 -12 -26 -4 -20 10 c 4 8 20 18 20 18 c 0 0 16 -10 20 -18 c 6 -14 -12 -22 -20 -10 z" fill="#E8B4B0" stroke="#245D57" stroke-width="3" stroke-linejoin="round"/>
+</svg>

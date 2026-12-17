@@ -1,0 +1,101 @@
+<app-page-hero
+  tone="sage"
+  icon="journal-text"
+  [eyebrow]="'resources.eyebrow' | t"
+  [title]="'resources.title' | t"
+  [intro]="'resources.intro' | t"
+  [breadcrumbs]="breadcrumbs"
+/>
+
+@if (articles.length) {
+  <section class="section">
+    <div class="container">
+      <div class="finder" role="search">
+        <div class="finder__search">
+          <label class="visually-hidden" for="resource-search">{{
+            'resources.searchLabel' | t
+          }}</label>
+          <app-icon name="search" />
+          <input
+            id="resource-search"
+            class="form-control"
+            type="search"
+            autocomplete="off"
+            [placeholder]="'resources.searchPlaceholder' | t"
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+          />
+        </div>
+        <div class="finder__filters" role="group" [attr.aria-label]="'resources.filterLabel' | t">
+          @for (f of filters(); track f.id) {
+            <button
+              type="button"
+              class="finder__chip"
+              [attr.aria-pressed]="filter() === f.id"
+              (click)="filter.set(f.id)"
+            >
+              {{ f.label | t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <p class="finder__count" aria-live="polite">
+        {{ 'resources.resultsCount' | t: { count: results().length } }}
+      </p>
+
+      @if (results().length) {
+        <div class="row g-4">
+          @for (article of results(); track article.slug) {
+            <div class="col-md-6 col-lg-4">
+              <app-article-card [article]="article" />
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="callout callout--info">
+          <app-icon name="search" /> <span>{{ 'resources.noResults' | t }}</span>
+        </p>
+      }
+    </div>
+  </section>
+}
+
+<section class="section" aria-labelledby="topics-title">
+  <div class="container">
+    <p class="eyebrow">{{ 'resources.topicsEyebrow' | t }}</p>
+    <h2 class="section-title mb-5" id="topics-title">{{ 'resources.topicsTitle' | t }}</h2>
+    <div class="row g-5">
+      @for (group of topicGroups; track group.label) {
+        <div class="col-lg-6">
+          <h3 class="topic-group__title">
+            <span
+              class="topic-group__dot"
+              [class.topic-group__dot--blush]="group.tone === 'blush'"
+              aria-hidden="true"
+            ></span>
+            {{ group.label | t }}
+          </h3>
+          <div class="topic-group__list">
+            @for (topic of group.topics; track topic.id) {
+              <app-topic-card [topic]="topic" />
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h2 class="section-title" id="faq-title">{{ 'resources.faqTitle' | t }}</h2>
+      </div>
+      <div class="col-lg-8">
+        <app-faq-accordion [faqs]="faqs" />
+      </div>
+    </div>
+  </div>
+</section>

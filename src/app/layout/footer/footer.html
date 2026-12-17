@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a class="footer-brand" routerLink="/">
+          <img src="/assets/brand/logo-mark-light.svg" alt="" width="48" height="48" loading="lazy" />
+          <span>
+            <span class="footer-brand__name">{{ clinic.name }}</span>
+            <span class="footer-brand__tag">{{ clinic.tagline | loc }}</span>
+          </span>
+        </a>
+        <p class="footer-about">{{ 'footer.about' | t }}</p>
+        <p class="footer-promise">{{ clinic.promise | loc }}</p>
+      </div>
+
+      @for (col of columns; track col.title) {
+        <nav class="col-6 col-md-3 col-lg-2" [attr.aria-label]="col.title | t">
+          <h2 class="footer-title">{{ col.title | t }}</h2>
+          <ul class="footer-links">
+            @for (link of col.links; track link.path) {
+              <li><a [routerLink]="link.path">{{ link.label | t }}</a></li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+
+    <div class="footer-notes">
+      <div>
+        <h2 class="footer-title">{{ 'nav.disclaimer' | t }}</h2>
+        <p>{{ 'footer.medicalDisclaimer' | t }}</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ year }} {{ clinic.name }}. {{ 'footer.rights' | t }}</p>
+      <p>{{ clinic.locality | loc }}</p>
+    </div>
+  </div>
+</footer>

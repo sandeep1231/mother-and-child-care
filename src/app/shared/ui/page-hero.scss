@@ -1,0 +1,59 @@
+@use 'tokens' as *;
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.75rem, 1rem + 2.5vw, 3rem) clamp(2.5rem, 1.5rem + 3.5vw, 4.75rem);
+  background: $cream;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6rem;
+    bottom: -9rem;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: rgba($white, 0.45);
+    pointer-events: none;
+  }
+
+  &--sage {
+    background: $sage-soft;
+  }
+
+  &--blush {
+    background: $blush-soft;
+  }
+}
+
+.page-hero__title {
+  font-size: clamp(2rem, 1.25rem + 2.8vw, 3.5rem);
+  max-width: 18ch;
+}
+
+:host-context(html[lang='or']) .page-hero__title {
+  max-width: 22ch;
+}
+
+.page-hero__motif {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 13rem;
+  border-radius: $radius-arch;
+  border: 1.5px solid rgba($teal, 0.35);
+  color: $teal;
+  font-size: 3.25rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.75rem;
+    border-radius: inherit;
+    background: rgba($white, 0.6);
+    z-index: -1;
+  }
+}

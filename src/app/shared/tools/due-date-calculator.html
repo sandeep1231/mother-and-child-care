@@ -1,0 +1,59 @@
+<div class="ddc" [class.ddc--compact]="compact()">
+  <div class="ddc__head">
+    <span class="ddc__icon" aria-hidden="true"><app-icon name="calendar-heart" /></span>
+    <div>
+      <h2 class="ddc__title" [id]="uid + '-title'">{{ 'calc.title' | t }}</h2>
+      <p class="ddc__intro">{{ 'calc.intro' | t }}</p>
+    </div>
+  </div>
+
+  <form class="ddc__form" (submit)="submit($event)" novalidate [attr.aria-labelledby]="uid + '-title'">
+    <div class="ddc__field">
+      <label class="form-label" [for]="uid + '-lmp'">{{ 'calc.lmpLabel' | t }}</label>
+      <input
+        #lmpInput
+        class="form-control"
+        type="date"
+        autocomplete="off"
+        [id]="uid + '-lmp'"
+        [max]="maxDate()"
+        [value]="lmp()"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() ? uid + '-error' : uid + '-privacy'"
+        (input)="onInput(lmpInput.value)"
+      />
+      @if (errorKey(); as key) {
+        <p class="ddc__error" [id]="uid + '-error'" role="alert">
+          <app-icon name="exclamation-triangle" /> {{ key | t }}
+        </p>
+      }
+    </div>
+    <div class="ddc__buttons">
+      <button type="submit" class="btn btn-primary">{{ 'calc.submit' | t }}</button>
+      @if (result() || error() || lmp()) {
+        <button type="button" class="btn btn-outline-primary" (click)="reset(lmpInput)">
+          <app-icon name="arrow-repeat" /> {{ 'common.reset' | t }}
+        </button>
+      }
+    </div>
+  </form>
+
+  <div aria-live="polite">
+    @if (result(); as r) {
+      <div class="ddc__result">
+        <p class="ddc__result-label">{{ 'calc.resultLabel' | t }}</p>
+        <p class="ddc__result-date">{{ dueDateLabel() }}</p>
+        <p class="ddc__result-week">{{ 'calc.gestation' | t: { weeks: r.gestation.weeks, days: r.gestation.days } }}</p>
+      </div>
+    }
+  </div>
+
+  <p class="ddc__note">
+    <app-icon name="info-circle" />
+    <span>{{ 'calc.assumption' | t }}</span>
+  </p>
+  <p class="ddc__note" [id]="uid + '-privacy'">
+    <app-icon name="shield-check" />
+    <span>{{ 'calc.privacy' | t }}</span>
+  </p>
+</div>

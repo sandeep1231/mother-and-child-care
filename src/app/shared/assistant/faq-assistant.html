@@ -1,0 +1,123 @@
+@if (open()) {
+  <section class="fa-panel" role="dialog" aria-modal="false" aria-labelledby="fa-title">
+    <header class="fa-panel__head">
+      <span class="fa-avatar" aria-hidden="true">
+        <img src="/assets/brand/logo-mark.svg" alt="" width="40" height="40" />
+        <span class="fa-avatar__dot"></span>
+      </span>
+      <div class="fa-panel__heading">
+        <h2 class="fa-panel__title" id="fa-title">{{ 'assistant.title' | t }}</h2>
+        <p class="fa-panel__sub">{{ 'assistant.status' | t }}</p>
+      </div>
+      <button type="button" class="fa-icon-btn" (click)="restart()" [attr.aria-label]="'assistant.restart' | t" [attr.title]="'assistant.restart' | t">
+        <app-icon name="arrow-repeat" />
+      </button>
+      <button type="button" class="fa-icon-btn" (click)="close()" [attr.aria-label]="'common.close' | t">
+        <app-icon name="x-lg" />
+      </button>
+    </header>
+
+    <div class="fa-log" #log role="log" aria-live="polite" [attr.aria-label]="'assistant.title' | t">
+      @for (m of messages(); track m.id) {
+        @if (m.from === 'user') {
+          <div class="fa-msg fa-msg--user">
+            <span class="visually-hidden">{{ 'assistant.you' | t }}:</span>
+            <p class="fa-bubble">
+              @if (m.key) {
+                {{ m.key | t }}
+              } @else if (m.loc) {
+                {{ m.loc | loc }}
+              } @else {
+                {{ m.text }}
+              }
+            </p>
+          </div>
+        } @else {
+          <div class="fa-msg fa-msg--bot">
+            <span class="visually-hidden">{{ 'assistant.bot' | t }}:</span>
+            <div class="fa-bubble" [class.fa-bubble--urgent]="m.urgent">
+              @if (m.urgent) {
+                <app-icon class="fa-bubble__alert" name="exclamation-triangle" />
+              }
+              <p>{{ m.text | loc }}</p>
+              @if (m.link; as link) {
+                <a class="fa-bubble__link" [routerLink]="link.route" (click)="onLinkFollowed()">
+                  {{ link.label | loc }} <app-icon name="arrow-right" />
+                </a>
+              }
+            </div>
+            @if (m.id === lastBotId() && m.chips.length && !typing()) {
+              <ul class="fa-chips">
+                @for (chip of m.chips; track trackChip(chip)) {
+                  <li>
+                    @switch (chip.kind) {
+                      @case ('topic') {
+                        <button type="button" class="fa-chip fa-chip--topic" [class.fa-chip--urgent]="chip.topic === 'emergency'" (click)="choose(chip)">
+                          <app-icon [name]="chip.icon" /> {{ chip.label | t }}
+                        </button>
+                      }
+                      @case ('faq') {
+                        <button type="button" class="fa-chip" (click)="choose(chip)">{{ chip.faq.question | loc }}</button>
+                      }
+                      @case ('topics') {
+                        <button type="button" class="fa-chip fa-chip--ghost" (click)="choose(chip)">
+                          <app-icon name="list" /> {{ 'assistant.browseTopics' | t }}
+                        </button>
+                      }
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      }
+      @if (typing()) {
+        <div class="fa-msg fa-msg--bot">
+          <div class="fa-bubble fa-typing" role="status" [attr.aria-label]="'assistant.typing' | t">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <form class="fa-composer" (submit)="submit($event)">
+      <label class="visually-hidden" for="fa-input">{{ 'assistant.inputLabel' | t }}</label>
+      <input
+        #input
+        id="fa-input"
+        class="fa-composer__input"
+        type="text"
+        autocomplete="off"
+        enterkeyhint="send"
+        maxlength="300"
+        [placeholder]="'assistant.placeholder' | t"
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+      />
+      <button type="submit" class="fa-composer__send" [disabled]="!draft().trim() || typing()" [attr.aria-label]="'assistant.send' | t">
+        <app-icon name="send-fill" />
+      </button>
+    </form>
+    <p class="fa-note">
+      <app-icon name="shield-check" />
+      <span>
+        {{ 'assistant.note' | t }}
+        <span class="fa-note__sos">{{ 'emergency.title' | t }}: <strong>112</strong> · <strong>108</strong></span>
+      </span>
+    </p>
+  </section>
+}
+
+<button
+  #launcher
+  type="button"
+  class="fa-launcher"
+  [class.is-open]="open()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="(open() ? 'common.close' : 'assistant.open') | t"
+  (click)="toggle()"
+>
+  <app-icon [name]="open() ? 'x-lg' : 'chat-dots'" />
+  <span class="fa-launcher__label">{{ 'assistant.launcher' | t }}</span>
+</button>

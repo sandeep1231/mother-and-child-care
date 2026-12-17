@@ -1,0 +1,133 @@
+@use 'tokens' as *;
+
+.ddc {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 1.75rem;
+  box-shadow: $shadow-soft;
+}
+
+.ddc__head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.ddc__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: $blush-soft;
+  color: #9a4f47;
+  font-size: 1.3rem;
+}
+
+.ddc__title {
+  font-size: 1.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.ddc__intro {
+  margin: 0;
+  color: $muted;
+}
+
+.ddc__form {
+  display: grid;
+  gap: 1rem;
+
+  @include up($bp-sm) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+.ddc__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+
+  @include up($bp-sm) {
+    padding-top: 2.05rem; // align with the input below its label
+  }
+}
+
+.ddc--compact .ddc__form {
+  @include up($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ddc--compact .ddc__buttons {
+  padding-top: 0;
+}
+
+.form-control {
+  min-height: 48px;
+}
+
+.ddc__error {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.5rem 0 0;
+  color: #a1362c;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.ddc__result {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, $teal, $teal-dark);
+  color: $ivory;
+}
+
+.ddc__result-label {
+  margin: 0 0 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $sage;
+}
+
+.ddc__result-date {
+  margin: 0;
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+:host-context(html[lang='or']) .ddc__result-date {
+  font-family: $font-odia;
+}
+
+.ddc__result-week {
+  margin: 0.4rem 0 0;
+  color: rgba($ivory, 0.85);
+}
+
+.ddc__note {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: $muted;
+
+  app-icon {
+    margin-top: 0.25rem;
+    color: $teal;
+  }
+
+  & + & {
+    margin-top: 0.5rem;
+  }
+}

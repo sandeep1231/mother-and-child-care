@@ -1,0 +1,324 @@
+@use 'tokens' as *;
+
+.top-strip {
+  background: $teal-dark;
+  color: rgba($ivory, 0.88);
+  font-size: 0.85rem;
+}
+
+.top-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+}
+
+.top-strip__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  color: rgba($ivory, 0.88);
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @include down($bp-sm) {
+    font-size: 0.78rem;
+  }
+
+  app-icon {
+    color: $blush;
+  }
+}
+
+.top-strip ::ng-deep .lang {
+  background: rgba($ivory, 0.1);
+}
+
+.top-strip ::ng-deep .lang__btn {
+  color: $ivory;
+}
+
+.top-strip ::ng-deep .lang__btn[aria-pressed='true'] {
+  background: $ivory;
+  color: $teal-dark;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba($ivory, 0.94);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s $ease,
+    box-shadow 0.3s $ease;
+
+  &.is-condensed {
+    border-bottom-color: $line;
+    box-shadow: 0 12px 30px -24px rgba($charcoal, 0.45);
+  }
+}
+
+// The full desktop menu needs this much room next to the wordmark; below it, the Menu button.
+$nav-bp: 1200px;
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 84px;
+  transition: min-height 0.3s $ease;
+
+  .is-condensed & {
+    min-height: 66px;
+  }
+
+  @include up($nav-bp) {
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0; // the wordmark never gets squeezed under the menu
+  align-items: center;
+  gap: 0.75rem;
+  color: $charcoal;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+    color: $charcoal;
+  }
+}
+
+.brand__mark {
+  width: 44px;
+  height: 44px;
+  transition:
+    width 0.3s $ease,
+    height 0.3s $ease;
+
+  .is-condensed & {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-family: $font-display;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include down($bp-sm) {
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+.brand__tag {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: $teal;
+
+  @include down($bp-sm) {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+:host-context(html[lang='or']) .brand__tag {
+  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+  text-transform: none;
+}
+
+.main-nav {
+  @include up($nav-bp) {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.main-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.05rem;
+  border: 1px solid rgba($teal, 0.25);
+  border-radius: 999px;
+  background: $white;
+  color: $teal;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s $ease,
+    color 0.2s $ease,
+    border-color 0.2s $ease;
+
+  // open state: same button, filled — tap it again to close
+  &[aria-expanded='true'] {
+    background: $teal;
+    border-color: $teal;
+    color: $white;
+  }
+
+  @include up($nav-bp) {
+    display: none;
+  }
+}
+
+.main-nav__panel {
+  @include down($nav-bp) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    padding: 1rem 1.25rem 1.5rem;
+    background: $ivory;
+    border-bottom: 1px solid $line;
+    box-shadow: 0 24px 40px -28px rgba($charcoal, 0.5);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+
+    &.is-open {
+      display: block;
+
+      @include motion-safe {
+        animation: nav-in 0.22s $ease;
+      }
+    }
+  }
+
+  @include up($nav-bp) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.main-nav__list {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up($nav-bp) {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+}
+
+// Contact is the call-to-action button on desktop, so the plain link only shows in the mobile menu.
+.main-nav__item--mobile {
+  @include up($nav-bp) {
+    display: none;
+  }
+}
+
+.main-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  color: $charcoal;
+  font-weight: 500;
+  font-size: 0.96rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s $ease,
+    background-color 0.2s $ease;
+
+  &:hover {
+    color: $teal;
+    background: rgba($teal, 0.06);
+    text-decoration: none;
+  }
+
+  &.is-active {
+    color: $teal;
+    font-weight: 600;
+
+    @include up($nav-bp) {
+      &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0.3rem;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: $blush;
+        transform: translateX(-50%);
+      }
+    }
+
+    @include down($nav-bp) {
+      background: $sage-soft;
+    }
+  }
+
+  @include down($nav-bp) {
+    font-size: 1.05rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: $nav-bp) and (max-width: 1399.98px) {
+    padding-inline: 0.55rem;
+    font-size: 0.93rem;
+  }
+}
+
+.main-nav__cta {
+  white-space: nowrap;
+
+  @include up($nav-bp) {
+    min-height: 46px;
+    padding: 0.55rem 1.3rem;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 22px -14px rgba($teal, 0.9);
+  }
+
+  @include down($nav-bp) {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}

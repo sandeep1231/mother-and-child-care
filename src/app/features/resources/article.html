@@ -1,0 +1,51 @@
+@if (article(); as a) {
+  <app-page-hero
+    tone="cream"
+    icon="journal-text"
+    [eyebrow]="categoryKey() | t"
+    [title]="a.title | loc"
+    [intro]="a.summary | loc"
+    [breadcrumbs]="breadcrumbs()"
+  >
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+      <span class="chip"><app-icon name="clock" /> {{ 'common.minRead' | t: { minutes: a.readingMinutes } }}</span>
+
+    </div>
+  </app-page-hero>
+
+  <section class="section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <app-content-sections [sections]="a.sections" />
+          <div class="mt-5">
+            <app-emergency-note />
+          </div>
+          <a class="link-arrow mt-4" routerLink="/resources"><app-icon name="arrow-left" /> {{ 'article.back' | t }}</a>
+        </div>
+        <aside class="col-lg-4">
+          <dl class="review">
+            <div>
+              <dt>{{ 'article.reviewStatus' | t }}</dt>
+              <dd>{{ statusKey() | t }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'article.reviewer' | t }}</dt>
+              <dd>{{ a.review.reviewer ?? ('article.notReviewed' | t) }}</dd>
+            </div>
+            @if (reviewedOn(); as date) {
+              <div>
+                <dt>{{ 'article.lastReviewed' | t }}</dt>
+                <dd>{{ date }}</dd>
+              </div>
+            }
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <app-cta-band [title]="'doctor.contactTitle' | t" [text]="'contact.noBooking' | t" />
+} @else {
+  <app-not-found [standalone]="false" />
+}

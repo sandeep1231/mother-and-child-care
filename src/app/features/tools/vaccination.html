@@ -1,0 +1,49 @@
+<app-topic-layout topicId="vaccination" [hasTools]="true">
+  <p class="callout callout--info mb-5">
+    <app-icon name="shield-check" />
+    <span>{{ 'vacc.scheduleNotice' | t }}</span>
+  </p>
+
+  @if (stages.length) {
+    <div class="tool-block">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <h2 class="tool-block__title mb-0" id="vacc-tabs-label">{{ 'vacc.ageNav' | t }}</h2>
+
+      </div>
+      <div class="age-tabs" role="tablist" aria-labelledby="vacc-tabs-label" (keydown)="onKey($event)">
+        @for (stage of stages; track stage.id; let i = $index) {
+          <button
+            #tab
+            type="button"
+            role="tab"
+            class="age-tabs__tab"
+            [id]="'vacc-tab-' + stage.id"
+            [attr.aria-selected]="active() === i"
+            [attr.aria-controls]="'vacc-panel-' + stage.id"
+            [attr.tabindex]="active() === i ? 0 : -1"
+            (click)="select(i)"
+          >
+            {{ stage.label | loc }}
+          </button>
+        }
+      </div>
+      @for (stage of stages; track stage.id; let i = $index) {
+        <div
+          class="age-panel"
+          role="tabpanel"
+          tabindex="0"
+          [id]="'vacc-panel-' + stage.id"
+          [attr.aria-labelledby]="'vacc-tab-' + stage.id"
+          [hidden]="active() !== i"
+        >
+          <h3 class="age-panel__title">{{ stage.label | loc }}</h3>
+          <ul class="age-panel__list">
+            @for (point of stage.points; track $index) {
+              <li><app-icon name="check2-circle" /> {{ point | loc }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  }
+</app-topic-layout>

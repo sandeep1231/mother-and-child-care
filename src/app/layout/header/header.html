@@ -1,0 +1,56 @@
+<div class="top-strip">
+  <div class="container top-strip__inner">
+    <p class="top-strip__place">
+      <app-icon name="geo-alt" />
+      <span>{{ clinic.locality | loc }}</span>
+    </p>
+    <app-language-switch />
+  </div>
+</div>
+
+<header class="site-header" [class.is-condensed]="condensed()" [class.is-menu-open]="menuOpen()">
+  <div class="container site-header__inner">
+    <a class="brand" routerLink="/">
+      <img class="brand__mark" src="/assets/brand/logo-mark.svg" alt="" width="44" height="44" />
+      <span class="brand__text">
+        <span class="brand__name">{{ clinic.name }}</span>
+        <span class="brand__tag">{{ clinic.tagline | loc }}</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" [attr.aria-label]="'nav.main' | t">
+      <button
+        type="button"
+        class="main-nav__toggle"
+        aria-controls="main-nav-list"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        <app-icon name="list" />
+        <span>{{ 'nav.menu' | t }}</span>
+      </button>
+
+      <div class="main-nav__panel" id="main-nav-list" [class.is-open]="menuOpen()">
+        <ul class="main-nav__list">
+          @for (link of links; track link.path) {
+            <li [class.main-nav__item--mobile]="link.mobileOnly">
+              <a
+                class="main-nav__link"
+                [routerLink]="link.path"
+                routerLinkActive="is-active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: !!link.exact }"
+              >
+                {{ link.label | t }}
+              </a>
+            </li>
+          }
+        </ul>
+        <a class="btn btn-primary main-nav__cta" routerLink="/contact">
+          <app-icon name="chat-heart" />
+          {{ 'common.contactClinic' | t }}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+{
+  "name": "Mother & Child Care — Saheed Nagar, Bhubaneswar",
+  "short_name": "Mother & Child",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF7F3",
+  "theme_color": "#245D57",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

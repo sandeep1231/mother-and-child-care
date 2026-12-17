@@ -1,0 +1,144 @@
+@use 'tokens' as *;
+
+.topic-aside {
+  position: sticky;
+  top: calc(var(--cnc-header-h) + 1.5rem);
+  display: grid;
+  gap: 2rem;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: $white;
+  border: 1px solid $line;
+  box-shadow: $shadow-soft;
+}
+
+.topic-main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.covers {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 2rem;
+  border-radius: 1.75rem;
+  background: $sage-soft;
+
+  @include up($bp-md) {
+    padding: 2.5rem;
+  }
+
+  &--blush {
+    background: $blush-soft;
+  }
+}
+
+.covers__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: $white;
+  color: $teal;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 16px -10px rgba($teal, 0.6);
+}
+
+.covers__title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.covers__text {
+  margin: 0;
+  color: $muted;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.specialist {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: $charcoal;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+    color: $teal;
+  }
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.specialist__initials {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 4rem;
+  border-radius: $radius-arch;
+  background: $blush-soft;
+  color: $teal;
+  font-family: $font-display;
+  font-size: 1.15rem;
+}
+
+.specialist__name {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+:host-context(html[lang='or']) .specialist__name {
+  font-family: $font-odia;
+  font-weight: 600;
+}
+
+.specialist__role {
+  font-size: 0.88rem;
+  color: $muted;
+}
+
+.related {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid $line;
+    color: $charcoal;
+    font-weight: 500;
+    text-decoration: none;
+
+    app-icon {
+      color: $teal;
+      transition: transform 0.25s $ease;
+    }
+
+    &:hover {
+      color: $teal;
+
+      app-icon {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+.topic-sections + .topic-main {
+  margin-top: 3rem;
+}

@@ -1,0 +1,286 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 col-xl-6">
+        <p class="eyebrow">{{ 'home.eyebrow' | t }}</p>
+        <h1 class="display-title hero__title">
+          {{ 'home.titleLead' | t }}
+          <em>{{ 'home.titleAccent' | t }}</em>
+        </h1>
+        <p class="lead-text hero__lead">{{ 'home.subtitle' | t }}</p>
+        <div class="hero__actions">
+          <a class="btn btn-primary btn-lg" routerLink="/contact">
+            <app-icon name="chat-heart" />
+            {{ 'common.contactClinic' | t }}
+          </a>
+          <a class="btn btn-outline-primary btn-lg" routerLink="/doctors">
+            {{ 'common.meetDoctors' | t }}
+            <app-icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 col-xl-5 offset-xl-1">
+        <figure class="hero__art">
+          <div class="hero__arch arch">
+            <img
+              src="/assets/brand/mother-child.svg"
+              [alt]="'common.illustrationAlt' | t"
+              width="560"
+              height="680"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="hero__badge">
+            <img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" />
+            <span>{{ 'home.heroCaption' | t }}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="trust" [attr.aria-label]="'home.eyebrow' | t">
+  <div class="container">
+    <ul class="trust__list">
+      @for (item of trust; track item.label) {
+        <li class="trust__item">
+          <span class="trust__icon" aria-hidden="true"><app-icon [name]="item.icon" /></span>
+          {{ item.label | t }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Specialities -->
+<section class="section" appReveal aria-labelledby="specialities-title">
+  <div class="container">
+    <app-section-heading
+      headingId="specialities-title"
+      [eyebrow]="'home.specialitiesEyebrow' | t"
+      [title]="'home.specialitiesTitle' | t"
+      [intro]="'home.specialitiesIntro' | t"
+    />
+    <div class="row g-4">
+      @for (card of specialities; track card.route) {
+        <div class="col-lg-6">
+          <article class="speciality" [class]="'speciality--' + card.tone">
+            <span class="speciality__icon" aria-hidden="true"><app-icon [name]="card.icon" /></span>
+            <h3 class="speciality__title">
+              <a [routerLink]="card.route">{{ card.title | t }}</a>
+            </h3>
+            <p class="speciality__text">{{ card.text | t }}</p>
+            <ul class="speciality__topics">
+              @for (topic of card.topics; track topic; let i = $index) {
+                <li>
+                  <a
+                    class="chip"
+                    [class.chip--blush]="card.tone === 'blush'"
+                    [routerLink]="card.topicRoutes[i]"
+                    >{{ topic | t }}</a
+                  >
+                </li>
+              }
+            </ul>
+            <div class="speciality__foot">
+              @if (card.doctor; as doctor) {
+                <p class="speciality__doctor">
+                  <span>{{ 'common.yourSpecialist' | t }}</span>
+                  <a [routerLink]="['/doctors', doctor.slug]">{{ doctor.name }}</a>
+                </p>
+              }
+              <a class="link-arrow" [routerLink]="card.route"
+                >{{ card.cta | t }} <app-icon name="arrow-right"
+              /></a>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Doctors -->
+<section class="section section--cream" appReveal aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="d-lg-flex justify-content-between align-items-end gap-4">
+      <app-section-heading
+        headingId="doctors-title"
+        [eyebrow]="'home.doctorsEyebrow' | t"
+        [title]="'home.doctorsTitle' | t"
+        [intro]="'home.doctorsIntro' | t"
+      />
+      <a class="link-arrow mb-5 d-none d-lg-inline-flex" routerLink="/doctors"
+        >{{ 'doctor.allDoctors' | t }} <app-icon name="arrow-right"
+      /></a>
+    </div>
+    <div class="row g-4">
+      @for (doctor of doctors; track doctor.slug) {
+        <div class="col-xl-6">
+          <app-doctor-card [doctor]="doctor" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section" appReveal aria-labelledby="services-title">
+  <div class="container">
+    <app-section-heading
+      headingId="services-title"
+      [center]="true"
+      [eyebrow]="'home.servicesEyebrow' | t"
+      [title]="'home.servicesTitle' | t"
+      [intro]="'home.servicesIntro' | t"
+    />
+    <div class="row g-4">
+      @for (service of services; track service.id; let i = $index) {
+        <div class="col-md-6 col-lg-4">
+          <app-service-card [service]="service" [index]="'0' + (i + 1)" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Care journey -->
+<section class="section section--teal journey" appReveal aria-labelledby="journey-title">
+  <div class="container">
+    <app-section-heading
+      headingId="journey-title"
+      [eyebrow]="'home.journeyEyebrow' | t"
+      [title]="'home.journeyTitle' | t"
+    />
+    <ol class="journey__steps">
+      @for (step of journey; track step.title; let i = $index) {
+        <li class="journey__step">
+          <span class="journey__num" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="journey__icon" aria-hidden="true"><app-icon [name]="step.icon" /></span>
+          <h3 class="journey__title">{{ step.title | t }}</h3>
+          <p class="journey__text">{{ step.text | t }}</p>
+        </li>
+      }
+    </ol>
+    <p class="journey__note"><app-icon name="info-circle" /> {{ 'home.journeyNote' | t }}</p>
+  </div>
+</section>
+
+<!-- Health tools -->
+<section class="section" appReveal aria-labelledby="tools-title">
+  <div class="container">
+    <app-section-heading
+      headingId="tools-title"
+      [eyebrow]="'home.toolsEyebrow' | t"
+      [title]="'home.toolsTitle' | t"
+      [intro]="'home.toolsIntro' | t"
+    />
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <app-due-date-calculator [compact]="true" />
+      </div>
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <a class="tool-link tool-link--sage" routerLink="/vaccination">
+          <span class="tool-link__icon" aria-hidden="true"><app-icon name="shield-plus" /></span>
+          <span>
+            <span class="tool-link__title">{{ 'home.toolVaccinationTitle' | t }}</span>
+            <span class="tool-link__text">{{ 'home.toolVaccinationText' | t }}</span>
+          </span>
+          <app-icon class="tool-link__arrow" name="arrow-up-right" />
+        </a>
+        <a class="tool-link tool-link--blush" routerLink="/growth-development">
+          <span class="tool-link__icon" aria-hidden="true"><app-icon name="graph-up-arrow" /></span>
+          <span>
+            <span class="tool-link__title">{{ 'home.toolGrowthTitle' | t }}</span>
+            <span class="tool-link__text">{{ 'home.toolGrowthText' | t }}</span>
+          </span>
+          <app-icon class="tool-link__arrow" name="arrow-up-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resources -->
+<section class="section section--sage" appReveal aria-labelledby="resources-title">
+  <div class="container">
+    @if (articles.length) {
+      <div class="d-lg-flex justify-content-between align-items-end gap-4">
+        <app-section-heading
+          headingId="resources-title"
+          [eyebrow]="'home.resourcesEyebrow' | t"
+          [title]="'home.resourcesTitle' | t"
+          [intro]="'home.resourcesIntro' | t"
+        />
+        <a class="link-arrow mb-5 d-none d-lg-inline-flex" routerLink="/resources"
+          >{{ 'home.allResources' | t }} <app-icon name="arrow-right"
+        /></a>
+      </div>
+      <div class="row g-4 mb-5">
+        @for (article of articles; track article.slug) {
+          <div class="col-md-6 col-lg-4">
+            <app-article-card [article]="article" />
+          </div>
+        }
+      </div>
+    }
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="eyebrow">{{ 'home.resourcesEyebrow' | t }}</p>
+        <h2 class="section-title mb-3" [attr.id]="articles.length ? null : 'resources-title'">
+          {{ 'common.frequentQuestions' | t }}
+        </h2>
+        <p class="text-muted-soft mb-4">{{ 'home.resourcesIntro' | t }}</p>
+        <a class="link-arrow" routerLink="/resources" fragment="faq"
+          >{{ 'home.allResources' | t }} <app-icon name="arrow-right"
+        /></a>
+      </div>
+      <div class="col-lg-8">
+        <app-faq-accordion [faqs]="faqs" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery (approved images only) -->
+@if (gallery.length) {
+  <section class="section" appReveal aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="d-lg-flex justify-content-between align-items-end gap-4">
+        <app-section-heading
+          headingId="gallery-title"
+          [eyebrow]="'home.galleryEyebrow' | t"
+          [title]="'home.galleryTitle' | t"
+        />
+        <a class="link-arrow mb-5 d-none d-lg-inline-flex" routerLink="/gallery"
+          >{{ 'home.viewGallery' | t }} <app-icon name="arrow-right"
+        /></a>
+      </div>
+      <app-gallery-lightbox [images]="gallery" [limit]="3" />
+    </div>
+  </section>
+}
+
+<!-- Contact -->
+<section class="section pt-0" appReveal aria-labelledby="visit-title">
+  <div class="container">
+    <div class="visit">
+      <div class="visit__copy">
+        <p class="eyebrow">{{ 'home.contactEyebrow' | t }}</p>
+        <h2 class="section-title" id="visit-title">{{ 'home.contactTitle' | t }}</h2>
+        <p class="lead-text">{{ 'home.contactIntro' | t }}</p>
+        <app-contact-actions />
+        <a class="link-arrow mt-4" routerLink="/contact"
+          >{{ 'common.contactClinic' | t }} <app-icon name="arrow-right"
+        /></a>
+        <app-emergency-note class="visit__emergency" />
+      </div>
+      <div class="visit__details">
+        <app-clinic-details />
+      </div>
+    </div>
+  </div>
+</section>

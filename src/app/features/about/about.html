@@ -1,0 +1,68 @@
+<app-page-hero
+  tone="blush"
+  icon="house-heart"
+  [eyebrow]="'about.eyebrow' | t"
+  [title]="'about.title' | t"
+  [intro]="'about.intro' | t"
+  [breadcrumbs]="breadcrumbs"
+/>
+
+<section class="section" appReveal>
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="about-quote">
+          <app-icon name="stars" />
+          <p>{{ clinic.promise | loc }}</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <p class="eyebrow">{{ 'about.philosophyTitle' | t }}</p>
+        <h2 class="section-title mb-4">{{ 'about.philosophyText' | t }}</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" appReveal aria-labelledby="model-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{{ 'home.specialitiesEyebrow' | t }}</p>
+      <h2 class="section-title" id="model-title">{{ 'about.modelTitle' | t }}</h2>
+      <p class="lead-text mt-3">{{ 'about.modelText' | t }}</p>
+    </div>
+    <div class="row g-4">
+      @for (doctor of doctors; track doctor.slug) {
+        <div class="col-md-6">
+          <a class="model-card" [routerLink]="['/doctors', doctor.slug]" [class.model-card--child]="doctor.speciality === 'child-health'">
+            <app-portrait class="model-card__portrait" [doctor]="doctor" [compact]="true" />
+            <span class="model-card__body">
+              <span class="model-card__title">{{ (doctor.speciality === 'womens-health' ? 'about.womenTitle' : 'about.childTitle') | t }}</span>
+              <span class="model-card__text">{{ (doctor.speciality === 'womens-health' ? 'about.womenText' : 'about.childText') | t }}</span>
+              <span class="link-arrow mt-3">{{ 'common.viewProfile' | t }} <app-icon name="arrow-right" /></span>
+            </span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" appReveal aria-labelledby="values-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <h2 class="section-title" id="values-title">{{ 'about.valuesTitle' | t }}</h2>
+    </div>
+    <ul class="values">
+      @for (value of values; track value.title) {
+        <li class="values__item">
+          <span class="values__icon" aria-hidden="true"><app-icon [name]="value.icon" /></span>
+          <h3 class="values__title">{{ value.title | t }}</h3>
+          <p class="mb-0 text-muted-soft">{{ value.text | t }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band [title]="'home.contactTitle' | t" [text]="'contact.intro' | t" />

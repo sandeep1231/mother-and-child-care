@@ -1,0 +1,136 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 17rem;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  color: $charcoal;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s $ease,
+    box-shadow 0.35s $ease;
+
+  &::after {
+    // soft corner circle behind the index number
+    content: '';
+    position: absolute;
+    right: -3rem;
+    top: -3rem;
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    background: rgba($white, 0.55);
+    z-index: -1;
+    transition: transform 0.5s $ease;
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: $charcoal;
+    box-shadow: $shadow-soft;
+
+    .service-card__more .icon {
+      transform: translateX(4px);
+    }
+  }
+
+  @include motion-safe {
+    &:hover {
+      transform: translateY(-4px);
+
+      &::after {
+        transform: scale(1.12);
+      }
+    }
+  }
+
+  &--sage {
+    background: $sage-soft;
+  }
+
+  &--blush {
+    background: $blush-soft;
+  }
+
+  &--ivory {
+    background: $white;
+    border: 1px solid $line;
+
+    &::after {
+      background: $sage-soft;
+    }
+  }
+}
+
+.service-card__index {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-family: $font-display;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba($teal, 0.55);
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: $white;
+  color: $teal;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 16px -10px rgba($teal, 0.6);
+}
+
+.service-card--ivory .service-card__icon {
+  background: $sage-soft;
+}
+
+.service-card__title {
+  font-family: $font-display;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+:host-context(html[lang='or']) .service-card__title {
+  font-family: $font-odia;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.service-card__text {
+  color: $muted;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.service-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: $teal;
+
+  .icon {
+    transition: transform 0.25s $ease;
+  }
+}

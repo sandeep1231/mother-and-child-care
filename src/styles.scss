@@ -1,0 +1,484 @@
+@use 'tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Bootstrap 5 — grid, utilities, reboot, forms and buttons only (no Bootstrap JS).
+// ---------------------------------------------------------------------------
+@import 'bootstrap/scss/functions';
+
+$primary: $teal;
+$secondary: $sage;
+$body-bg: $ivory;
+$body-color: $charcoal;
+$body-secondary-color: $muted;
+$link-color: $teal;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$font-family-sans-serif: $font-body;
+$headings-font-family: $font-display;
+$headings-font-weight: 500;
+$headings-line-height: 1.15;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.65;
+$border-color: $line;
+$border-radius: $radius-sm;
+$border-radius-lg: $radius;
+$border-radius-xl: $radius-lg;
+$enable-shadows: false;
+$grid-gutter-width: 1.5rem;
+$container-padding-x: 2.5rem;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1248px,
+);
+$btn-padding-y: 0.78rem;
+$btn-padding-x: 1.6rem;
+$btn-font-weight: 600;
+$btn-border-radius: 999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+$input-bg: $white;
+$input-border-color: rgba($charcoal, 0.2);
+$input-border-radius: $radius-sm;
+$input-padding-y: 0.72rem;
+$input-padding-x: 1rem;
+$input-focus-border-color: $teal;
+$focus-ring-color: rgba($teal, 0.3);
+$form-label-font-weight: 600;
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+:root {
+  --cnc-teal: #{$teal};
+  --cnc-teal-dark: #{$teal-dark};
+  --cnc-sage: #{$sage};
+  --cnc-blush: #{$blush};
+  --cnc-ivory: #{$ivory};
+  --cnc-charcoal: #{$charcoal};
+  --cnc-header-h: 76px;
+}
+
+html {
+  scroll-padding-top: calc(var(--cnc-header-h) + 1rem);
+}
+
+@include motion-safe {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@include down($bp-md) {
+  .container,
+  .container-fluid {
+    --bs-gutter-x: 2.25rem; // 18px side gutters on phones
+  }
+
+  // Wide g-4/g-5 rows would pull past the 18px container padding — keep their
+  // vertical rhythm but cap the horizontal gutter so nothing scrolls sideways.
+  .row.g-4,
+  .row.g-5 {
+    --bs-gutter-x: 2.25rem;
+  }
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html[lang='or'] body {
+  font-family: $font-odia;
+  line-height: 1.8;
+}
+
+html[lang='or'] :is(h1, h2, h3, h4, .display-title, .section-title) {
+  font-family: $font-odia;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: $charcoal;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba($blush, 0.6);
+}
+
+:focus-visible {
+  outline: 3px solid $teal;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+main:focus {
+  outline: none;
+}
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+.display-title {
+  font-family: $font-display;
+  font-weight: 500;
+  font-size: clamp(2rem, 1.05rem + 3.6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.display-title em,
+.section-title em {
+  font-style: italic;
+  color: $teal;
+}
+
+.section-title {
+  font-family: $font-display;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.15rem + 2vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.lead-text {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  color: $muted;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: $font-body;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $teal;
+  margin-bottom: 1rem;
+
+  &::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+}
+
+html[lang='or'] .eyebrow {
+  letter-spacing: 0.04em;
+  font-family: $font-odia;
+}
+
+.text-muted-soft {
+  color: $muted;
+}
+
+// ---------------------------------------------------------------------------
+// Layout helpers
+// ---------------------------------------------------------------------------
+.section {
+  padding-block: clamp(2.75rem, 1.6rem + 4.2vw, 6rem);
+}
+
+.section--tight {
+  padding-block: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+
+.section--sage {
+  background: $sage-soft;
+}
+
+.section--blush {
+  background: $blush-soft;
+}
+
+.section--cream {
+  background: $cream;
+}
+
+.section--teal {
+  background: $teal;
+  color: $ivory;
+
+  h2,
+  h3,
+  .section-title {
+    color: $ivory;
+  }
+
+  .eyebrow {
+    color: $sage;
+  }
+}
+
+.section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+
+    .eyebrow {
+      justify-content: center;
+    }
+  }
+}
+
+.arch {
+  border-radius: $radius-arch;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------------------
+// Buttons & links
+// ---------------------------------------------------------------------------
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition:
+    background-color 0.2s $ease,
+    color 0.2s $ease,
+    border-color 0.2s $ease,
+    transform 0.2s $ease,
+    box-shadow 0.2s $ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: #{$teal};
+  --bs-btn-border-color: #{$teal};
+  --bs-btn-hover-bg: #{$teal-dark};
+  --bs-btn-hover-border-color: #{$teal-dark};
+  --bs-btn-active-bg: #{$teal-dark};
+  --bs-btn-active-border-color: #{$teal-dark};
+  box-shadow: 0 10px 24px -14px rgba($teal, 0.9);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #{$teal};
+  --bs-btn-border-color: rgba(36, 93, 87, 0.35);
+  --bs-btn-hover-bg: #{$teal};
+  --bs-btn-hover-border-color: #{$teal};
+  --bs-btn-hover-color: #{$white};
+  --bs-btn-active-bg: #{$teal-dark};
+  background: transparent;
+}
+
+.btn-light {
+  --bs-btn-bg: #{$ivory};
+  --bs-btn-border-color: #{$ivory};
+  --bs-btn-color: #{$teal-dark};
+  --bs-btn-hover-bg: #{$white};
+  --bs-btn-hover-border-color: #{$white};
+}
+
+@include motion-safe {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: $teal;
+  text-decoration: none;
+
+  .icon {
+    transition: transform 0.25s $ease;
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: $teal-dark;
+
+    .icon {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+// ---------------------------------------------------------------------------
+// Surfaces
+// ---------------------------------------------------------------------------
+.surface {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-soft;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: $sage-soft;
+  color: $teal-dark;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.chip--blush {
+  background: $blush-soft;
+}
+
+.callout {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: $radius;
+  background: $blush-soft;
+  border: 1px solid rgba($blush, 0.9);
+  color: $charcoal;
+
+  > .icon {
+    margin-top: 0.25rem;
+    color: #9a3f38;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &--info {
+    background: $sage-soft;
+    border-color: rgba($sage, 0.8);
+
+    > .icon {
+      color: $teal;
+    }
+  }
+}
+
+.prose {
+  max-width: 44rem;
+
+  h2 {
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+    margin: 2.25rem 0 0.85rem;
+  }
+
+  ul {
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 1.6rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.2rem;
+      top: 0.68em;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: $sage;
+      box-shadow: 0 0 0 3px $sage-soft;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Accessibility & motion
+// ---------------------------------------------------------------------------
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: $teal;
+  color: $white;
+  border-radius: 999px;
+  font-weight: 600;
+
+  &:focus {
+    top: 1rem;
+    color: $white;
+  }
+}
+
+.reveal {
+  @include motion-safe {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s $ease,
+      transform 0.8s $ease;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

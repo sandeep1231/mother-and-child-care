@@ -1,0 +1,70 @@
+<div class="gn">
+  <h2 class="gn__title">{{ 'growth.demoTitle' | t }}</h2>
+  <p class="text-muted-soft">{{ 'growth.demoIntro' | t }}</p>
+
+  <form #form class="gn__form" (submit)="add($event, form)" novalidate>
+    @for (field of fields; track field.id) {
+      @let err = errors()[field.id];
+      <div>
+        <label class="form-label" [for]="uid + '-' + field.id">{{ field.label | t }}</label>
+        <input
+          class="form-control"
+          type="number"
+          inputmode="decimal"
+          autocomplete="off"
+          [id]="uid + '-' + field.id"
+          [step]="field.step"
+          [attr.aria-invalid]="err ? 'true' : null"
+          [attr.aria-describedby]="err ? uid + '-' + field.id + '-err' : null"
+          (input)="update(field.id, $any($event.target).value)"
+        />
+        @if (err) {
+          <p class="gn__error" [id]="uid + '-' + field.id + '-err'">{{ err | t }}</p>
+        }
+      </div>
+    }
+    <div class="gn__actions">
+      <button type="submit" class="btn btn-primary">{{ 'growth.add' | t }}</button>
+    </div>
+  </form>
+
+  <h3 class="gn__subtitle">{{ 'growth.entries' | t }}</h3>
+  @if (entries().length) {
+    <div class="table-responsive">
+      <table class="gn__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'growth.ageLabel' | t }}</th>
+            <th scope="col">{{ 'growth.heightLabel' | t }}</th>
+            <th scope="col">{{ 'growth.weightLabel' | t }}</th>
+            <th scope="col"><span class="visually-hidden">{{ 'growth.remove' | t }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of entries(); track entry.id) {
+            <tr>
+              <td>{{ entry.ageMonths }}</td>
+              <td>{{ entry.heightCm }}</td>
+              <td>{{ entry.weightKg }}</td>
+              <td class="text-end">
+                <button type="button" class="gn__remove" (click)="remove(entry.id)" [attr.aria-label]="'growth.remove' | t">
+                  <app-icon name="x-lg" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-outline-primary mt-3" (click)="resetAll(form)">
+      <app-icon name="arrow-repeat" /> {{ 'common.reset' | t }}
+    </button>
+  } @else {
+    <p class="text-muted-soft">{{ 'growth.noEntries' | t }}</p>
+  }
+
+  <p class="gn__note">
+    <app-icon name="shield-check" />
+    <span>{{ 'growth.demoNote' | t }}</span>
+  </p>
+</div>

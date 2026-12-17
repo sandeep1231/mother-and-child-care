@@ -1,0 +1,97 @@
+@let t = topic();
+<app-page-hero
+  [tone]="t.tone"
+  [icon]="t.icon"
+  [eyebrow]="t.eyebrow | loc"
+  [title]="t.title | loc"
+  [intro]="t.intro | loc"
+  [breadcrumbs]="breadcrumbs()"
+/>
+
+<ng-content select="[topicLead]" />
+
+@let showSections = t.sections.length > 0 && sectionsVisible();
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <ng-content />
+
+        @if (showSections) {
+          <div class="topic-sections">
+            <app-content-sections [sections]="t.sections" />
+          </div>
+        }
+
+        @if (!hasTools()) {
+          <div class="topic-main">
+            @if (service(); as s) {
+              <div class="covers" [class.covers--blush]="t.tone === 'blush'">
+                <span class="covers__icon" aria-hidden="true"><app-icon [name]="s.icon" /></span>
+                <div>
+                  <p class="eyebrow">{{ 'topic.coversEyebrow' | t }}</p>
+                  <h2 class="covers__title">{{ s.title | loc }}</h2>
+                  <p class="covers__text">{{ s.description | loc }}</p>
+                </div>
+              </div>
+            }
+            <app-visit-prep [child]="t.doctorSlug === 'biswajit-mishra'" />
+          </div>
+        }
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="topic-aside">
+          @if (doctor(); as d) {
+            <div>
+              <p class="eyebrow">{{ 'topic.specialistTitle' | t }}</p>
+              <a class="specialist" [routerLink]="['/doctors', d.slug]">
+                <span class="specialist__initials" aria-hidden="true">{{ d.initials }}</span>
+                <span>
+                  <span class="specialist__name">{{ d.name }}</span>
+                  <span class="specialist__role">{{ d.displayTitle.value | loc }}</span>
+                </span>
+              </a>
+              <a class="btn btn-primary w-100 mt-3" routerLink="/contact">
+                <app-icon name="chat-heart" /> {{ 'common.enquire' | t }}
+              </a>
+            </div>
+          }
+
+          @if (t.related.length) {
+            <nav [attr.aria-label]="'topic.relatedTitle' | t">
+              <p class="eyebrow">{{ 'topic.relatedTitle' | t }}</p>
+              <ul class="related">
+                @for (link of t.related; track link.route) {
+                  <li>
+                    <a [routerLink]="link.route">
+                      <span>{{ link.label | loc }}</span>
+                      <app-icon name="arrow-right" />
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+@if (faqs().length) {
+  <section class="section section--cream" aria-labelledby="topic-faq-title">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <h2 class="section-title" id="topic-faq-title">{{ 'common.frequentQuestions' | t }}</h2>
+        </div>
+        <div class="col-lg-8">
+          <app-faq-accordion [faqs]="faqs()" />
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<app-cta-band [title]="'doctor.contactTitle' | t" [text]="'contact.noBooking' | t" />

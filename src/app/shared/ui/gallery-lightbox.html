@@ -1,0 +1,50 @@
+<ul class="gallery">
+  @for (image of shown(); track image.id; let i = $index) {
+    <li class="gallery__item">
+      <button type="button" class="gallery__thumb" (click)="open(i, $event)" [attr.aria-label]="'gallery.open' | t: { caption: (image.caption | loc) }">
+        @if (image.src) {
+          <img [src]="image.src" [alt]="image.alt | loc" [width]="image.width" [height]="image.height" loading="lazy" decoding="async" />
+        } @else {
+          <span class="gallery__placeholder" aria-hidden="true">
+            <app-icon name="image" />
+          </span>
+        }
+      </button>
+      <p class="gallery__caption">
+        {{ image.caption | loc }}
+
+      </p>
+    </li>
+  }
+</ul>
+
+<dialog #dialog class="lightbox" [attr.aria-label]="'gallery.dialogLabel' | t" (close)="onClosed()" (keydown)="onKey($event)" (click)="onBackdrop($event)">
+  @if (current(); as image) {
+    <figure class="lightbox__frame">
+      <div class="lightbox__media">
+        @if (image.src) {
+          <img [src]="image.src" [alt]="image.alt | loc" [width]="image.width" [height]="image.height" />
+        } @else {
+          <div class="gallery__placeholder gallery__placeholder--large" role="img" [attr.aria-label]="image.alt | loc">
+            <app-icon name="image" />
+          </div>
+        }
+      </div>
+      <figcaption class="lightbox__bar">
+        <span>{{ image.caption | loc }}</span>
+        <span class="lightbox__count" aria-live="polite">{{ 'gallery.counter' | t: { current: index() + 1, total: shown().length } }}</span>
+      </figcaption>
+    </figure>
+    <div class="lightbox__controls">
+      <button type="button" class="lightbox__btn" (click)="step(-1)" [attr.aria-label]="'common.previous' | t">
+        <app-icon name="chevron-left" />
+      </button>
+      <button type="button" class="lightbox__btn" (click)="step(1)" [attr.aria-label]="'common.next' | t">
+        <app-icon name="chevron-right" />
+      </button>
+      <button type="button" class="lightbox__btn lightbox__btn--close" (click)="close()" [attr.aria-label]="'common.close' | t" autofocus>
+        <app-icon name="x-lg" />
+      </button>
+    </div>
+  }
+</dialog>

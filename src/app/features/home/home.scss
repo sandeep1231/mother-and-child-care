@@ -1,0 +1,492 @@
+@use 'tokens' as *;
+
+// Hero ----------------------------------------------------------------------
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) 0 clamp(3rem, 2rem + 4vw, 6rem);
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgba($blush, 0.28), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, rgba($sage, 0.25), transparent 60%),
+    $ivory;
+}
+
+.hero__title {
+  max-width: 13ch;
+
+  em {
+    display: block;
+  }
+}
+
+:host-context(html[lang='or']) .hero__title {
+  max-width: 16ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+
+  em {
+    font-style: normal;
+  }
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn-lg {
+    min-height: 54px;
+    padding-inline: 1.75rem;
+    font-size: 1.02rem;
+  }
+
+  @include down($bp-sm) {
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+.hero__art {
+  position: relative;
+  max-width: 30rem;
+  margin: 0 auto;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1.1rem -1.1rem 1.1rem 1.1rem;
+    border-radius: $radius-arch;
+    border: 1.5px solid rgba($teal, 0.28);
+  }
+}
+
+.hero__arch {
+  position: relative;
+  aspect-ratio: 560 / 680;
+  box-shadow: $shadow-lift;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.hero__badge {
+  position: absolute;
+  left: -1rem;
+  bottom: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.6rem;
+  border-radius: 999px;
+  background: rgba($white, 0.94);
+  box-shadow: $shadow-soft;
+  font-weight: 600;
+  font-size: 0.92rem;
+
+  @include up($bp-md) {
+    left: -2.5rem;
+  }
+}
+
+// Trust strip -----------------------------------------------------------------
+.trust {
+  border-block: 1px solid $line;
+  background: $white;
+}
+
+.trust__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 3rem;
+  margin: 0;
+  padding: 1.25rem 0;
+  list-style: none;
+}
+
+.trust__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: $teal-dark;
+}
+
+:host-context(html[lang='or']) .trust__item {
+  font-family: $font-odia;
+  font-style: normal;
+  font-size: 1.02rem;
+}
+
+.trust__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: $blush-soft;
+  color: $teal;
+  font-size: 1rem;
+  font-style: normal;
+}
+
+// Specialities ----------------------------------------------------------------
+.speciality {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 25rem;
+  padding: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem);
+  border-radius: 2rem;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: $radius-arch;
+    z-index: -1;
+  }
+
+  // soft circle in the corner + a small outlined arch beside the icon row
+  &::before {
+    right: -5rem;
+    top: -5rem;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    background: rgba($white, 0.45);
+  }
+
+  &::after {
+    right: 2.25rem;
+    top: 2.25rem;
+    width: 4.5rem;
+    height: 5.75rem;
+    border: 1.5px solid rgba($teal, 0.22);
+  }
+
+  &--blush {
+    background: $blush-soft;
+  }
+
+  &--sage {
+    background: $sage-soft;
+  }
+}
+
+.speciality__icon {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-bottom: 2.5rem;
+  border-radius: 50%;
+  background: $white;
+  color: $teal;
+  font-size: 1.6rem;
+  box-shadow: 0 10px 22px -14px rgba($teal, 0.7);
+}
+
+.speciality__title {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.85rem);
+  margin-bottom: 0.85rem;
+
+  a {
+    color: $charcoal;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+  }
+}
+
+.speciality__text {
+  max-width: 28rem;
+  font-size: 1.05rem;
+  color: $muted;
+}
+
+.speciality__topics {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  .chip {
+    background: rgba($white, 0.75);
+    text-decoration: none;
+
+    &:hover {
+      background: $white;
+      color: $teal;
+    }
+  }
+}
+
+.speciality__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba($teal, 0.15);
+}
+
+.speciality__doctor {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 0.85rem;
+  color: $muted;
+
+  a {
+    font-family: $font-display;
+    font-size: 1.15rem;
+    color: $charcoal;
+  }
+}
+
+:host-context(html[lang='or']) .speciality__doctor a {
+  font-family: $font-odia;
+}
+
+// Care journey ----------------------------------------------------------------
+.journey {
+  position: relative;
+  overflow: hidden;
+
+  .lead-text {
+    color: rgba($ivory, 0.8);
+  }
+}
+
+.journey__steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+
+    // connecting line through the step numbers (which sit on the cards' top edge)
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1.5rem;
+      right: 1.5rem;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, rgba($ivory, 0.35) 0 6px, transparent 6px 12px);
+    }
+  }
+}
+
+.journey__step {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: #2c6862; // opaque so the connecting line only shows between cards
+  border: 1px solid rgba($ivory, 0.12);
+}
+
+.journey__num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: -3.1rem 0 1.25rem;
+  border-radius: 50%;
+  background: $blush;
+  color: $teal-dark;
+  font-family: $font-display;
+  font-size: 1.35rem;
+  font-weight: 500;
+  box-shadow: 0 0 0 6px $teal;
+
+  @include down($bp-lg) {
+    margin-top: 0;
+  }
+}
+
+.journey__icon {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  color: $sage;
+  font-size: 1.3rem;
+}
+
+.journey__title {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.journey__text {
+  margin: 0;
+  color: rgba($ivory, 0.8);
+  font-size: 0.97rem;
+}
+
+.journey__note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2.25rem 0 0;
+  color: rgba($ivory, 0.8);
+  font-size: 0.92rem;
+}
+
+// Tools -------------------------------------------------------------------------
+.tool-link {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  flex: 1;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  color: $charcoal;
+  text-decoration: none;
+  transition:
+    transform 0.3s $ease,
+    box-shadow 0.3s $ease;
+
+  &:hover {
+    color: $charcoal;
+    text-decoration: none;
+    box-shadow: $shadow-soft;
+
+    .tool-link__arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  @include motion-safe {
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  &--sage {
+    background: $sage-soft;
+  }
+
+  &--blush {
+    background: $blush-soft;
+  }
+}
+
+.tool-link__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: $white;
+  color: $teal;
+  font-size: 1.35rem;
+}
+
+.tool-link__title {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: $font-display;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+:host-context(html[lang='or']) .tool-link__title {
+  font-family: $font-odia;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.tool-link__text {
+  display: block;
+  color: $muted;
+  padding-right: 1.5rem;
+}
+
+.tool-link__arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: $teal;
+  transition: transform 0.25s $ease;
+}
+
+// Visit -------------------------------------------------------------------------
+.visit {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  border-radius: 2rem;
+  background: $white;
+  border: 1px solid $line;
+  box-shadow: $shadow-soft;
+
+  @include up($bp-lg) {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.visit__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .lead-text {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.visit__emergency {
+  display: block;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.visit__details {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}

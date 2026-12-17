@@ -1,0 +1,148 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.doctor-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 1.25rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 1.75rem;
+  box-shadow: $shadow-soft;
+  transition:
+    box-shadow 0.3s $ease,
+    transform 0.3s $ease;
+
+  @include up($bp-sm) {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    align-items: start;
+    padding: 1.5rem;
+  }
+
+  @include motion-safe {
+    &:hover {
+      box-shadow: $shadow-lift;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+.doctor-card__portrait {
+  max-width: 17rem;
+  width: 100%;
+  margin-inline: auto;
+
+  // phones: a compact monogram instead of a screen-tall empty arch
+  @include down($bp-sm) {
+    &.is-placeholder {
+      max-width: 7rem;
+      margin-inline: 0.25rem 0;
+    }
+  }
+}
+
+.doctor-card__body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: 0.25rem 0.25rem 0.25rem 0;
+}
+
+.doctor-card__role {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a4f47;
+}
+
+.doctor-card--child .doctor-card__role {
+  color: $teal;
+}
+
+:host-context(html[lang='or']) .doctor-card__role {
+  letter-spacing: 0.02em;
+}
+
+.doctor-card__name {
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+  margin-bottom: 0.5rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    // whole card target area for the name link
+    &:hover {
+      color: $teal;
+    }
+  }
+}
+
+.doctor-card__quals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: $charcoal;
+}
+
+.doctor-card__summary {
+  color: $muted;
+  font-size: 0.98rem;
+}
+
+.doctor-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+
+  .btn {
+    padding-inline: 1.15rem;
+    font-size: 0.95rem;
+  }
+}
+
+.doctor-card__areas-label {
+  margin: 0.25rem 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+:host-context(html[lang='or']) .doctor-card__areas-label {
+  letter-spacing: 0.02em;
+}
+
+.doctor-card__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  .chip {
+    text-decoration: none;
+    transition: background-color 0.2s $ease, color 0.2s $ease;
+
+    &:hover {
+      background: $teal;
+      color: $white;
+    }
+  }
+}

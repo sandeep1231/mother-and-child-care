@@ -1,0 +1,97 @@
+@use 'tokens' as *;
+
+.gn {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 1.75rem;
+  box-shadow: $shadow-soft;
+}
+
+.gn__title {
+  font-size: 1.45rem;
+}
+
+.gn__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: start;
+  }
+}
+
+.gn__actions {
+  @include up($bp-md) {
+    padding-top: 2.05rem;
+  }
+}
+
+.form-control {
+  min-height: 48px;
+}
+
+.gn__error {
+  margin: 0.4rem 0 0;
+  color: #a1362c;
+  font-size: 0.88rem;
+}
+
+.gn__subtitle {
+  margin-top: 2rem;
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.gn__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid $line;
+    text-align: left;
+  }
+
+  th {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $muted;
+  }
+}
+
+.gn__remove {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: $blush-soft;
+  color: #8a3f37;
+  cursor: pointer;
+}
+
+.gn__note {
+  display: flex;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: $sage-soft;
+  font-size: 0.9rem;
+  color: $teal-dark;
+
+  app-icon {
+    margin-top: 0.2rem;
+  }
+}
