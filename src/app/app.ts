@@ -16,13 +16,13 @@ import { FaqAssistant } from './shared/assistant/faq-assistant';
     <main id="main" tabindex="-1">
       <router-outlet />
     </main>
-    @defer (on viewport; hydrate on viewport) {
+    @defer (on viewport; hydrate on idle) {
       <app-footer />
     } @placeholder {
       <div style="min-height: 40rem; background: #1a4642"></div>
     }
     <app-mobile-contact-bar />
-    @defer (on idle; hydrate on interaction) {
+    @defer (on idle; hydrate on idle) {
       <app-faq-assistant />
     }
   `,

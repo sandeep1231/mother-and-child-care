@@ -4,10 +4,12 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) 0 clamp(3rem, 2rem + 4vw, 6rem);
+  // extra room at the bottom for the facts band that overlaps the hero
+  padding: clamp(2rem, 1.2rem + 4vw, 5.5rem) 0 clamp(5.5rem, 4rem + 5vw, 9rem);
   background:
+    linear-gradient(to bottom, transparent 70%, $ivory), // fade out under the facts band
     radial-gradient(60rem 30rem at 85% 10%, rgba($blush, 0.28), transparent 60%),
-    radial-gradient(40rem 26rem at 0% 100%, rgba($sage, 0.25), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 75%, rgba($sage, 0.25), transparent 60%),
     $ivory;
 }
 
@@ -51,10 +53,38 @@
   }
 }
 
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-5;
+  margin: $space-5 0 0;
+  color: $muted;
+  font-size: 0.92rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  app-icon {
+    color: $peach-deep;
+  }
+}
+
 .hero__art {
   position: relative;
   max-width: 30rem;
   margin: 0 auto;
+
+  // phones and tablets: a smaller illustration so the content below comes into view sooner
+  @include down($bp-lg) {
+    max-width: 19rem;
+  }
+
+  @include down($bp-sm) {
+    max-width: 14.5rem;
+  }
 
   &::before {
     content: '';
@@ -95,50 +125,87 @@
   @include up($bp-md) {
     left: -2.5rem;
   }
+
+  @include down($bp-sm) {
+    left: -2.25rem;
+    bottom: 1.25rem;
+    font-size: 0.8rem;
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
 }
 
-// Trust strip -----------------------------------------------------------------
-.trust {
-  border-block: 1px solid $line;
-  background: $white;
+// Facts band ------------------------------------------------------------------
+.facts-band {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-5rem, -3.5rem - 2vw, -3.5rem);
 }
 
-.trust__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 3rem;
-  margin: 0;
-  padding: 1.25rem 0;
-  list-style: none;
-}
-
-.trust__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-family: $font-display;
-  font-size: 1.15rem;
-  font-style: italic;
-  color: $teal-dark;
-}
-
-:host-context(html[lang='or']) .trust__item {
-  font-family: $font-odia;
-  font-style: normal;
-  font-size: 1.02rem;
-}
-
-.trust__icon {
+.facts-band__list {
   display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: $blush-soft;
-  color: $teal;
-  font-size: 1rem;
-  font-style: normal;
+  gap: $space-5;
+  margin: 0;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem) clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  list-style: none;
+  border-radius: 1.75rem;
+  background: rgba($white, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid $line;
+  box-shadow: $shadow-lift;
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-5;
+  }
+}
+
+.facts-band__item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  min-width: 0;
+
+  // hairline dividers between columns on wide screens
+  @include up($bp-lg) {
+    & + & {
+      padding-left: $space-5;
+      border-left: 1px solid $line;
+    }
+  }
+
+  .icon-badge {
+    --badge-size: 2.9rem;
+  }
+}
+
+.facts-band__title {
+  display: block;
+  font-family: $font-display;
+  font-size: clamp(1.05rem, 0.9rem + 0.3vw, 1.2rem);
+  line-height: 1.2;
+  color: $charcoal;
+}
+
+:host-context(html[lang='or']) .facts-band__title {
+  font-family: $font-odia;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.facts-band__text {
+  display: block;
+  margin-top: 0.15rem;
+  color: $muted;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 // Specialities ----------------------------------------------------------------
@@ -189,16 +256,7 @@
 }
 
 .speciality__icon {
-  display: grid;
-  place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
   margin-bottom: 2.5rem;
-  border-radius: 50%;
-  background: $white;
-  color: $teal;
-  font-size: 1.6rem;
-  box-shadow: 0 10px 22px -14px rgba($teal, 0.7);
 }
 
 .speciality__title {
@@ -333,7 +391,7 @@
   height: 3.2rem;
   margin: -3.1rem 0 1.25rem;
   border-radius: 50%;
-  background: $blush;
+  background: $peach;
   color: $teal-dark;
   font-family: $font-display;
   font-size: 1.35rem;
@@ -411,18 +469,6 @@
   &--blush {
     background: $blush-soft;
   }
-}
-
-.tool-link__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: $white;
-  color: $teal;
-  font-size: 1.35rem;
 }
 
 .tool-link__title {

@@ -38,11 +38,13 @@
   width: 100%;
   margin-inline: auto;
 
-  // phones: a compact monogram instead of a screen-tall empty arch
+  // phones: a compact portrait so the name and details stay close to the top of the card
   @include down($bp-sm) {
+    max-width: 12rem;
+    margin-inline: 0.25rem 0;
+
     &.is-placeholder {
       max-width: 7rem;
-      margin-inline: 0.25rem 0;
     }
   }
 }
@@ -95,6 +97,24 @@
   font-weight: 600;
   font-size: 0.95rem;
   color: $charcoal;
+}
+
+.doctor-card__exp {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.25rem 0 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: $peach-soft;
+  color: $teal-dark;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  app-icon {
+    color: $peach-deep;
+  }
 }
 
 .doctor-card__summary {

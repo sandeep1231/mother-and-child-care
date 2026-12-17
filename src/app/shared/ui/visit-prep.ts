@@ -20,7 +20,7 @@ interface PrepTip {
       <ul class="prep__list">
         @for (tip of tips(); track tip.title) {
           <li class="prep__item">
-            <span class="prep__icon" aria-hidden="true"><app-icon [name]="tip.icon" /></span>
+            <span class="icon-badge icon-badge--white icon-badge--sm" aria-hidden="true"><app-icon [name]="tip.icon" /></span>
             <span>
               <span class="prep__item-title">{{ tip.title | t }}</span>
               <span class="prep__item-text">{{ tip.text | t }}</span>
@@ -70,19 +70,6 @@ interface PrepTip {
         flex-direction: column;
         gap: 0.2rem;
       }
-    }
-
-    .prep__icon {
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      width: 2.6rem;
-      height: 2.6rem;
-      border-radius: 50%;
-      background: $white;
-      color: $teal;
-      font-size: 1.1rem;
-      box-shadow: 0 6px 16px -10px rgba($teal, 0.6);
     }
 
     .prep__item-title {

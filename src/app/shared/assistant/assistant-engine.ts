@@ -165,25 +165,25 @@ interface PageIntent {
 /** Signposts to pages on this site, for topics the FAQs do not cover directly. */
 const PAGE_INTENTS: readonly PageIntent[] = [
   {
-    keywords: ['satpathy', 'sanghamitra', 'gynaec', 'gynec', 'obstetric', 'ଶତପଥୀ', 'ସଂଘମିତ୍ରା', 'ସ୍ତ୍ରୀରୋଗ'],
+    keywords: ['satpathy', 'satapathy', 'sanghamitra', 'laparoscop', 'high risk', 'gynaec', 'gynec', 'obstetric', 'ଶତପଥୀ', 'ସଂଘମିତ୍ରା', 'ସ୍ତ୍ରୀରୋଗ'],
     text: {
-      en: 'Dr. Sanghamitra Satpathy is our Obstetrician & Gynaecologist, caring for women’s health and pregnancy.',
-      or: 'ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ଆମର ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞ, ଯିଏ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ଓ ଗର୍ଭାବସ୍ଥାର ଯତ୍ନ ନିଅନ୍ତି।',
+      en: 'Dr. Sanghamitra Satapathy is our Obstetrician & Gynaecologist — MD (Obstetrics & Gynaecology) with a Diploma in Laparoscopy (Verona) and 24 years of experience. Her key areas are laparoscopy, high-risk obstetrics, infertility and overall women’s health.',
+      or: 'ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ଆମର ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞ — MD (ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ), ଲାପ୍ରୋସ୍କୋପିରେ ଡିପ୍ଲୋମା (ଭେରୋନା) ଏବଂ ୨୪ ବର୍ଷର ଅଭିଜ୍ଞତା। ତାଙ୍କ ମୁଖ୍ୟ କ୍ଷେତ୍ର ଲାପ୍ରୋସ୍କୋପି, ଉଚ୍ଚ ଆଶଙ୍କାଯୁକ୍ତ ପ୍ରସୂତି, ବନ୍ଧ୍ୟତା ଓ ସାମଗ୍ରିକ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ।',
     },
     link: { route: '/doctors/sanghamitra-satpathy', label: { en: 'View profile', or: 'ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ' } },
   },
   {
-    keywords: ['mishra', 'biswajit', 'paediatric', 'pediatric', 'ମିଶ୍ର', 'ବିଶ୍ୱଜିତ୍', 'ଶିଶୁରୋଗ'],
+    keywords: ['mishra', 'biswajit', 'bishwajit', 'neonat', 'critical care', 'nicu', 'paediatric', 'pediatric', 'ମିଶ୍ର', 'ବିଶ୍ୱଜିତ୍', 'ଶିଶୁରୋଗ'],
     text: {
-      en: 'Dr. Biswajit Mishra is our Consultant Paediatrician, caring for newborns and children.',
-      or: 'ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ଆମର ପରାମର୍ଶଦାତା ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ, ଯିଏ ନବଜାତ ଶିଶୁ ଓ ପିଲାଙ୍କ ଯତ୍ନ ନିଅନ୍ତି।',
+      en: 'Dr. Bishwajit Mishra is our Consultant Paediatrician and Professor of Paediatrics at Hi-Tech Medical College — MD (Paediatrics), SCB Medical College, Gold Medalist, with 25 years of experience. His key areas are general paediatrics, vaccination, neonatology and critical care.',
+      or: 'ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ଆମର ପରାମର୍ଶଦାତା ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ ତଥା ହାଇଟେକ୍ ମେଡିକାଲ କଲେଜର ଶିଶୁରୋଗ ପ୍ରଫେସର — MD (ଶିଶୁରୋଗ), SCB ମେଡିକାଲ କଲେଜ, ସ୍ୱର୍ଣ୍ଣପଦକ ପ୍ରାପ୍ତ, ୨୫ ବର୍ଷର ଅଭିଜ୍ଞତା ସହ। ତାଙ୍କ ମୁଖ୍ୟ କ୍ଷେତ୍ର ସାଧାରଣ ଶିଶୁରୋଗ, ଟୀକାକରଣ, ନବଜାତ ଶିଶୁ ଚିକିତ୍ସା ଓ ଗୁରୁତର ଯତ୍ନ।',
     },
     link: { route: '/doctors/biswajit-mishra', label: { en: 'View profile', or: 'ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ' } },
   },
   {
     keywords: ['pregnan', 'due date', 'trimester', 'antenatal', 'prenatal', 'expecting', 'ଗର୍ଭ', 'ପ୍ରସବ ତାରିଖ'],
     text: {
-      en: 'Our Pregnancy journey page walks through each trimester and includes a due-date calculator. For care during pregnancy, Dr. Sanghamitra Satpathy can help.',
+      en: 'Our Pregnancy journey page walks through each trimester and includes a due-date calculator. For care during pregnancy, Dr. Sanghamitra Satapathy can help.',
       or: 'ଆମ ଗର୍ଭାବସ୍ଥା ଯାତ୍ରା ପୃଷ୍ଠାରେ ପ୍ରତ୍ୟେକ ତ୍ରୈମାସିକ ବିଷୟରେ ସୂଚନା ଓ ପ୍ରସବ ତାରିଖ ହିସାବ ଅଛି। ଗର୍ଭାବସ୍ଥାରେ ଯତ୍ନ ପାଇଁ ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ସାହାଯ୍ୟ କରିପାରିବେ।',
     },
     link: { route: '/pregnancy-journey', label: { en: 'Pregnancy journey', or: 'ଗର୍ଭାବସ୍ଥା ଯାତ୍ରା' } },
@@ -191,7 +191,7 @@ const PAGE_INTENTS: readonly PageIntent[] = [
   {
     keywords: ['period', 'menstru', 'pcos', 'pcod', 'fertil', 'menopaus', 'women', 'womens health', 'ଋତୁସ୍ରାବ', 'ମହିଳା', 'ରଜୋନିବୃତ୍ତି'],
     text: {
-      en: 'For periods, fertility, menopause and other women’s health concerns, see our Women’s health page — Dr. Sanghamitra Satpathy looks after these.',
+      en: 'For periods, fertility, menopause and other women’s health concerns, see our Women’s health page — Dr. Sanghamitra Satapathy looks after these.',
       or: 'ଋତୁସ୍ରାବ, ଗର୍ଭଧାରଣ, ରଜୋନିବୃତ୍ତି ଓ ଅନ୍ୟ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ବିଷୟ ପାଇଁ ଆମ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ପୃଷ୍ଠା ଦେଖନ୍ତୁ — ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ଏସବୁର ଯତ୍ନ ନିଅନ୍ତି।',
     },
     link: { route: '/womens-health', label: { en: 'Women’s health', or: 'ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ' } },
@@ -199,7 +199,7 @@ const PAGE_INTENTS: readonly PageIntent[] = [
   {
     keywords: ['newborn', 'new born', 'breastfeed', 'breast feed', 'feeding', 'jaundice', 'ନବଜାତ', 'ସ୍ତନ୍ୟପାନ', 'କାମଳ'],
     text: {
-      en: 'Our Newborn care page covers the first weeks with your baby. Dr. Biswajit Mishra cares for newborns.',
+      en: 'Our Newborn care page covers the first weeks with your baby. Dr. Bishwajit Mishra cares for newborns.',
       or: 'ଆମ ନବଜାତ ଶିଶୁ ଯତ୍ନ ପୃଷ୍ଠାରେ ଶିଶୁ ସହ ପ୍ରଥମ ସପ୍ତାହ ବିଷୟରେ ସୂଚନା ଅଛି। ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ନବଜାତ ଶିଶୁଙ୍କ ଯତ୍ନ ନିଅନ୍ତି।',
     },
     link: { route: '/newborn-care', label: { en: 'Newborn care', or: 'ନବଜାତ ଶିଶୁ ଯତ୍ନ' } },
@@ -207,7 +207,7 @@ const PAGE_INTENTS: readonly PageIntent[] = [
   {
     keywords: ['growth', 'milestone', 'development', 'height', 'weight', 'ବୃଦ୍ଧି', 'ବିକାଶ', 'ମାଇଲଖୁଣ୍ଟ'],
     text: {
-      en: 'Our Growth & development page explains common milestones as children grow. Dr. Biswajit Mishra can review your child’s growth.',
+      en: 'Our Growth & development page explains common milestones as children grow. Dr. Bishwajit Mishra can review your child’s growth.',
       or: 'ଆମ ବୃଦ୍ଧି ଓ ବିକାଶ ପୃଷ୍ଠାରେ ପିଲା ବଢ଼ିବା ସହ ସାଧାରଣ ମାଇଲଖୁଣ୍ଟ ବିଷୟରେ ସୂଚନା ଅଛି। ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ଆପଣଙ୍କ ପିଲାର ବୃଦ୍ଧି ଯାଞ୍ଚ କରିପାରିବେ।',
     },
     link: { route: '/growth-development', label: { en: 'Growth & development', or: 'ବୃଦ୍ଧି ଓ ବିକାଶ' } },
@@ -215,7 +215,7 @@ const PAGE_INTENTS: readonly PageIntent[] = [
   {
     keywords: ['baby', 'babies', 'child', 'children', 'kid', 'kids', 'infant', 'toddler', 'son', 'daughter', 'ଶିଶୁ', 'ପିଲା', 'ପୁଅ', 'ଝିଅ'],
     text: {
-      en: 'For babies and children, Dr. Biswajit Mishra, our Consultant Paediatrician, can help. Our Child health page has more.',
+      en: 'For babies and children, Dr. Bishwajit Mishra, our Consultant Paediatrician, can help. Our Child health page has more.',
       or: 'ଶିଶୁ ଓ ପିଲାଙ୍କ ପାଇଁ ଆମର ପରାମର୍ଶଦାତା ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ସାହାଯ୍ୟ କରିପାରିବେ। ଅଧିକ ପାଇଁ ଆମ ଶିଶୁ ସ୍ୱାସ୍ଥ୍ୟ ପୃଷ୍ଠା ଦେଖନ୍ତୁ।',
     },
     link: { route: '/child-health', label: { en: 'Child health', or: 'ଶିଶୁ ସ୍ୱାସ୍ଥ୍ୟ' } },
@@ -252,7 +252,7 @@ const EMERGENCY_TEXT: LocalizedText = {
 };
 
 const MEDICAL_TEXT: LocalizedText = {
-  en: 'I can’t assess symptoms or suggest medicines — only a doctor can do that safely. For pregnancy and women’s health, Dr. Sanghamitra Satpathy can help; for babies and children, Dr. Biswajit Mishra. Please contact the clinic to enquire about a consultation. If it feels urgent, call 112 or 108.',
+  en: 'I can’t assess symptoms or suggest medicines — only a doctor can do that safely. For pregnancy and women’s health, Dr. Sanghamitra Satapathy can help; for babies and children, Dr. Bishwajit Mishra. Please contact the clinic to enquire about a consultation. If it feels urgent, call 112 or 108.',
   or: 'ମୁଁ ଲକ୍ଷଣ ଆକଳନ କିମ୍ବା ଔଷଧ ପରାମର୍ଶ ଦେଇପାରିବି ନାହିଁ — ଏହା କେବଳ ଡାକ୍ତର ସୁରକ୍ଷିତ ଭାବେ କରିପାରିବେ। ଗର୍ଭାବସ୍ଥା ଓ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ପାଇଁ ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ, ଏବଂ ଶିଶୁ ଓ ପିଲାଙ୍କ ପାଇଁ ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ସାହାଯ୍ୟ କରିପାରିବେ। ପରାମର୍ଶ ବିଷୟରେ ପଚାରିବା ପାଇଁ ଦୟାକରି କ୍ଲିନିକ୍ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ। ଜରୁରୀ ମନେହେଲେ ୧୧୨ କିମ୍ବା ୧୦୮ କୁ କଲ୍ କରନ୍ତୁ।',
 };
 

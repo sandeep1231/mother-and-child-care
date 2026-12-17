@@ -76,6 +76,38 @@
   color: $blush;
 }
 
+.footer-contact {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: rgba($ivory, 0.8);
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  app-icon {
+    margin-top: 0.2rem;
+    color: $peach;
+  }
+
+  a {
+    color: $ivory;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+      color: $peach;
+    }
+  }
+}
+
 :host-context(html[lang='or']) .footer-promise {
   font-family: $font-odia;
   font-style: normal;

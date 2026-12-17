@@ -4,7 +4,7 @@
       <app-breadcrumbs [items]="breadcrumbs()" />
       <div class="row g-5 align-items-center">
         <div class="col-md-5 col-lg-4">
-          <app-portrait [doctor]="doctor" />
+          <app-portrait [doctor]="doctor" [priority]="true" />
         </div>
         <div class="col-md-7 col-lg-8">
           @if (title(); as t) {
@@ -13,6 +13,11 @@
           <h1 class="display-title profile-hero__name">{{ doctor.name }}</h1>
           @if (qualifications(); as q) {
             <p class="profile-hero__quals">{{ q.value | loc }}</p>
+          }
+          @if (experience(); as e) {
+            <p class="profile-hero__exp">
+              <app-icon name="patch-check" /> {{ e.value | loc }} {{ 'doctor.experienceSuffix' | t }}
+            </p>
           }
           @if (summary(); as s) {
             <p class="lead-text">{{ s.value | loc }}</p>
@@ -89,6 +94,18 @@
               <div class="facts__row">
                 <dt>{{ 'doctor.experience' | t }}</dt>
                 <dd>{{ e.value | loc }}</dd>
+              </div>
+            }
+            @if (training().length) {
+              <div class="facts__row">
+                <dt>{{ 'doctor.training' | t }}</dt>
+                <dd>
+                  <ul class="list-unstyled mb-0 d-grid gap-1">
+                    @for (a of training(); track $index) {
+                      <li>{{ a.label | loc }}</li>
+                    }
+                  </ul>
+                </dd>
               </div>
             }
             @if (affiliations().length) {

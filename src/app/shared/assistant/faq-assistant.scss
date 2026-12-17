@@ -39,11 +39,12 @@
   padding: 0 1.3rem 0 1.15rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, $teal 0%, $teal-dark 100%);
-  color: $white;
+  // the one warm accent on the page, so the assistant never competes with teal actions
+  background: linear-gradient(135deg, #f6c7b3 0%, $peach 100%);
+  color: $teal-dark;
   font-weight: 700;
   font-size: 0.95rem;
-  box-shadow: 0 16px 32px -14px rgba($teal-dark, 0.8);
+  box-shadow: 0 16px 32px -14px rgba($peach-deep, 0.75);
   cursor: pointer;
   transition: transform 0.25s $ease, box-shadow 0.25s $ease;
 
@@ -57,7 +58,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: 0 0 0 0 rgba($teal, 0.45);
+    box-shadow: 0 0 0 0 rgba($peach, 0.6);
 
     @include motion-safe {
       animation: fa-pulse 2.6s $ease 1.5s 3;
@@ -65,7 +66,7 @@
   }
 
   &:hover {
-    box-shadow: 0 20px 36px -14px rgba($teal-dark, 0.9);
+    box-shadow: 0 20px 36px -14px rgba($peach-deep, 0.85);
   }
 
   @include motion-safe {
@@ -87,10 +88,10 @@
 
 @keyframes fa-pulse {
   70% {
-    box-shadow: 0 0 0 14px rgba($teal, 0);
+    box-shadow: 0 0 0 14px rgba($peach, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba($teal, 0);
+    box-shadow: 0 0 0 0 rgba($peach, 0);
   }
 }
 

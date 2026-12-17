@@ -9,12 +9,29 @@
   }
 
   app-portrait {
-    max-width: 22rem;
+    position: relative;
+    // the supplied photos are small (192×200), so keep them at a size where they stay crisp
+    max-width: 18rem;
     margin-inline: auto;
+
+    // offset outline arch behind a real photo — echoes the home page hero
+    &:not(.is-placeholder)::before {
+      content: '';
+      position: absolute;
+      inset: -0.85rem 0.85rem 0.85rem -0.85rem;
+      border-radius: $radius-arch;
+      border: 1.5px solid rgba($teal, 0.25);
+      pointer-events: none;
+    }
   }
 
-  // On phones the monogram placeholder stays small so the doctor's name is in view.
+  // On phones the portrait stays compact so the doctor's name is in view.
   @include down($bp-md) {
+    app-portrait {
+      max-width: 13rem;
+      margin-inline: 0.85rem 0;
+    }
+
     app-portrait.is-placeholder {
       max-width: 8.5rem;
       margin-inline: 0;
@@ -131,5 +148,22 @@
 
   @include up($bp-md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.profile-hero__exp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgba($white, 0.75);
+  color: $teal-dark;
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  app-icon {
+    color: $peach-deep;
   }
 }

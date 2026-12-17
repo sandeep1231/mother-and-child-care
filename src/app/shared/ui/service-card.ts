@@ -10,7 +10,13 @@ import { Icon } from './icon';
   template: `
     <a class="service-card" [class]="'service-card--' + service().tone" [routerLink]="service().route">
       <span class="service-card__index" aria-hidden="true">{{ index() }}</span>
-      <span class="service-card__icon" aria-hidden="true"><app-icon [name]="service().icon" /></span>
+      <span
+        class="icon-badge service-card__icon"
+        [class.icon-badge--blush]="service().tone === 'blush'"
+        [class.icon-badge--peach]="service().tone === 'ivory'"
+        aria-hidden="true"
+        ><app-icon [name]="service().icon"
+      /></span>
       <span class="service-card__title">{{ service().title | loc }}</span>
       <span class="service-card__text">{{ service().description | loc }}</span>
       <span class="service-card__more">

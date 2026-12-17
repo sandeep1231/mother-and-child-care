@@ -56,7 +56,7 @@
     <ul class="values">
       @for (value of values; track value.title) {
         <li class="values__item">
-          <span class="values__icon" aria-hidden="true"><app-icon [name]="value.icon" /></span>
+          <span class="icon-badge icon-badge--blush values__icon" aria-hidden="true"><app-icon [name]="value.icon" /></span>
           <h3 class="values__title">{{ value.title | t }}</h3>
           <p class="mb-0 text-muted-soft">{{ value.text | t }}</p>
         </li>

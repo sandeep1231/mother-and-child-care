@@ -62,8 +62,8 @@ export const FAQS: Faq[] = [
     topic: 'doctors',
     question: { en: 'Who are the doctors at Mother & Child Care?', or: 'Mother & Child Care ରେ କେଉଁ ଡାକ୍ତର ଅଛନ୍ତି?' },
     answer: {
-      en: 'Dr. Sanghamitra Satpathy, Obstetrician & Gynaecologist, cares for women’s health and pregnancy. Dr. Biswajit Mishra, Consultant Paediatrician, cares for newborns and children.',
-      or: 'ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞ ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ଓ ଗର୍ଭାବସ୍ଥାର ଯତ୍ନ ନିଅନ୍ତି। ପରାମର୍ଶଦାତା ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ନବଜାତ ଶିଶୁ ଓ ପିଲାଙ୍କ ଯତ୍ନ ନିଅନ୍ତି।',
+      en: 'Dr. Sanghamitra Satapathy, Obstetrician & Gynaecologist (MD, Diploma in Laparoscopy; 24 years of experience), cares for women’s health and pregnancy. Dr. Bishwajit Mishra, Consultant Paediatrician and Professor of Paediatrics at Hi-Tech Medical College (MD, Gold Medalist; 25 years of experience), cares for newborns and children.',
+      or: 'ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞ ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ (MD, ଲାପ୍ରୋସ୍କୋପିରେ ଡିପ୍ଲୋମା; ୨୪ ବର୍ଷର ଅଭିଜ୍ଞତା) ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ଓ ଗର୍ଭାବସ୍ଥାର ଯତ୍ନ ନିଅନ୍ତି। ପରାମର୍ଶଦାତା ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ ତଥା ହାଇଟେକ୍ ମେଡିକାଲ କଲେଜର ଶିଶୁରୋଗ ପ୍ରଫେସର ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର (MD, ସ୍ୱର୍ଣ୍ଣପଦକ ପ୍ରାପ୍ତ; ୨୫ ବର୍ଷର ଅଭିଜ୍ଞତା) ନବଜାତ ଶିଶୁ ଓ ପିଲାଙ୍କ ଯତ୍ନ ନିଅନ୍ତି।',
     },
     link: { route: '/doctors', label: { en: 'Meet our doctors', or: 'ଆମ ଡାକ୍ତରଙ୍କୁ ଜାଣନ୍ତୁ' } },
     approval: SITE,
@@ -73,7 +73,7 @@ export const FAQS: Faq[] = [
     topic: 'doctors',
     question: { en: 'Which doctor should I see?', or: 'ମୁଁ କେଉଁ ଡାକ୍ତରଙ୍କୁ ଦେଖାଇବି?' },
     answer: {
-      en: 'For pregnancy, periods, fertility or menopause, see Dr. Satpathy. For your baby or child, see Dr. Mishra. If you are unsure, the clinic can guide you.',
+      en: 'For pregnancy, periods, fertility or menopause, see Dr. Satapathy. For your baby or child, see Dr. Mishra. If you are unsure, the clinic can guide you.',
       or: 'ଗର୍ଭାବସ୍ଥା, ଋତୁସ୍ରାବ, ଗର୍ଭଧାରଣ କିମ୍ବା ରଜୋନିବୃତ୍ତି ପାଇଁ ଡା. ଶତପଥୀଙ୍କୁ ଦେଖାନ୍ତୁ। ଶିଶୁ କିମ୍ବା ପିଲା ପାଇଁ ଡା. ମିଶ୍ରଙ୍କୁ ଦେଖାନ୍ତୁ। ନିଶ୍ଚିତ ନଥିଲେ କ୍ଲିନିକ୍ ମାର୍ଗଦର୍ଶନ କରିବ।',
     },
     approval: SITE,

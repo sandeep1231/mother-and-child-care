@@ -12,7 +12,8 @@ describe('content approval rules', () => {
     expect(isVisible({ status: 'approved', source: 'x' })).toBe(true);
     expect(isVisible({ status: 'draft', source: 'x' })).toBe(false);
     expect(isVisible({ status: 'pending', source: 'x' })).toBe(false);
-    expect(visibleField(DOCTORS[0].qualifications)).toBeNull();
+    expect(visibleField(DOCTORS[0].biography)).toBeNull(); // draft bio text stays hidden
+    expect(visibleField(DOCTORS[0].qualifications)).not.toBeNull(); // approved from the letterhead
     expect(visibleField(DOCTORS[0].displayTitle)).not.toBeNull();
   });
 
@@ -23,12 +24,13 @@ describe('content approval rules', () => {
     expect(repo.doctors().length).toBe(2);
   });
 
-  it('never invents languages or experience for the doctors', () => {
-    for (const d of DOCTORS) {
-      expect(d.languages).toBeNull();
-      expect(d.experience).toBeNull();
-      expect(d.portrait).toBeNull(); // neutral labelled placeholder until a photo is approved
-    }
+  it('shows only the experience and photos the clinic supplied, and never invents languages', () => {
+    expect(DOCTORS.map((d) => visibleField(d.experience)?.value.en)).toEqual(['24 years', '25 years']);
+    expect(DOCTORS.map((d) => visibleField(d.portrait)?.value)).toEqual([
+      '/assets/doctors/sanghamitra-satapathy.jpg',
+      '/assets/doctors/bishwajit-mishra.jpg',
+    ]);
+    for (const d of DOCTORS) expect(d.languages).toBeNull();
   });
 });
 
@@ -69,11 +71,12 @@ describe('structured data', () => {
     expect(JSON.stringify(schema)).not.toContain('aggregateRating');
   });
 
-  it('omits unverified credentials from the physician JSON-LD', () => {
+  it('publishes only approved credentials in the physician JSON-LD', () => {
     const json = JSON.stringify(physicianSchema(DOCTORS[1]));
-    expect(json).toContain('Dr. Biswajit Mishra');
-    expect(json).not.toContain('hasCredential');
-    expect(json).not.toContain('12655');
+    expect(json).toContain('Dr. Bishwajit Mishra');
+    expect(json).toContain('"hasCredential":"MBBS, MD (Paediatrics), SCB Medical College — Gold Medalist"'); // letterhead
+    expect(json).not.toContain('IAP'); // pending membership never published
+    expect(json).not.toContain('aggregateRating');
   });
 });
 

@@ -1,6 +1,12 @@
 import { DoctorProfile } from '../core/models/content.models';
 
 const BRIEF = 'Project brief (Phase 1)';
+/** Printed on the clinic's own letterhead, supplied by the site owner on 2026-12-17. */
+const LETTERHEAD = { status: 'approved' as const, source: 'Clinic letterhead, supplied by the site owner on 2026-12-17' };
+/** Doctor profile details (qualifications, experience, key areas) supplied by the site owner on 2026-12-17. */
+const PROFILE = { status: 'approved' as const, source: 'Doctor profile details supplied by the site owner on 2026-12-17' };
+/** Doctor photographs supplied by the site owner on 2026-12-17 (192×200 px — replace with larger originals when available). */
+const PROFILE_PHOTO = { status: 'approved' as const, source: 'Doctor photos supplied by the site owner on 2026-12-17' };
 
 /**
  * Doctor profiles. Names are working spellings from the brief.
@@ -10,9 +16,9 @@ const BRIEF = 'Project brief (Phase 1)';
 export const DOCTORS: DoctorProfile[] = [
   {
     slug: 'sanghamitra-satpathy',
-    name: 'Dr. Sanghamitra Satpathy',
+    name: 'Dr. Sanghamitra Satapathy',
     initials: 'SS',
-    portrait: null,
+    portrait: { value: '/assets/doctors/sanghamitra-satapathy.jpg', approval: PROFILE_PHOTO },
     speciality: 'womens-health',
     schemaSpecialty: 'Obstetric',
     displayTitle: {
@@ -21,15 +27,15 @@ export const DOCTORS: DoctorProfile[] = [
     },
     summary: {
       value: {
-        en: 'Specialist consultation for women across every stage of life — pregnancy, maternal wellness and gynaecological health.',
-        or: 'ଜୀବନର ପ୍ରତିଟି ପର୍ଯ୍ୟାୟରେ ମହିଳାଙ୍କ ପାଇଁ ବିଶେଷଜ୍ଞ ପରାମର୍ଶ — ଗର୍ଭାବସ୍ଥା, ମାତୃ ସୁସ୍ଥତା ଓ ସ୍ତ୍ରୀରୋଗ ସ୍ୱାସ୍ଥ୍ୟ।',
+        en: 'Obstetrician & gynaecologist with 24 years of experience, focused on laparoscopy, high-risk obstetrics, infertility and overall women’s health.',
+        or: '୨୪ ବର୍ଷର ଅଭିଜ୍ଞତା ସମ୍ପନ୍ନ ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞ — ଲାପ୍ରୋସ୍କୋପି, ଉଚ୍ଚ ଆଶଙ୍କାଯୁକ୍ତ ପ୍ରସୂତି, ବନ୍ଧ୍ୟତା ଓ ସାମଗ୍ରିକ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ ଉପରେ ଧ୍ୟାନ।',
       },
-      approval: { status: 'draft', source: BRIEF, note: 'Final wording requires doctor approval.' },
+      approval: PROFILE,
     },
     biography: {
       value: [
         {
-          en: 'Dr. Sanghamitra Satpathy provides specialist consultation for women across different stages of life, with a focus on pregnancy, maternal wellness and gynaecological health.',
+          en: 'Dr. Sanghamitra Satapathy provides specialist consultation for women across different stages of life, with a focus on pregnancy, maternal wellness and gynaecological health.',
           or: 'ଡା. ସଂଘମିତ୍ରା ଶତପଥୀ ଜୀବନର ବିଭିନ୍ନ ପର୍ଯ୍ୟାୟରେ ମହିଳାଙ୍କ ପାଇଁ ବିଶେଷଜ୍ଞ ପରାମର୍ଶ ଦିଅନ୍ତି, ବିଶେଷକରି ଗର୍ଭାବସ୍ଥା, ମାତୃ ସୁସ୍ଥତା ଓ ସ୍ତ୍ରୀରୋଗ ସ୍ୱାସ୍ଥ୍ୟ ଉପରେ ଧ୍ୟାନ ଦେଇ।',
         },
         {
@@ -40,41 +46,41 @@ export const DOCTORS: DoctorProfile[] = [
       approval: { status: 'draft', source: BRIEF, note: 'Proposed bio — final wording and scope require doctor approval.' },
     },
     qualifications: {
-      value: { en: 'MBBS, MD (Obstetrics & Gynaecology)', or: 'MBBS, MD (ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ)' },
-      approval: { status: 'pending', source: 'Reported in earlier research', note: 'Confirm qualifications with certificates.' },
+      value: {
+        en: 'MBBS, MD (Obstetrics & Gynaecology), Diploma in Laparoscopy (Verona)',
+        or: 'MBBS, MD (ପ୍ରସୂତି ଓ ସ୍ତ୍ରୀରୋଗ), ଲାପ୍ରୋସ୍କୋପିରେ ଡିପ୍ଲୋମା (ଭେରୋନା)',
+      },
+      approval: PROFILE, // letterhead (MBBS, MD O&G) + profile details (laparoscopy diploma)
     },
     expertise: {
       value: [
-        { en: 'Antenatal care', or: 'ପ୍ରସବପୂର୍ବ ଯତ୍ନ' },
-        { en: 'High-risk pregnancy consultation', or: 'ଉଚ୍ଚ ଆଶଙ୍କାଯୁକ୍ତ ଗର୍ଭାବସ୍ଥା ପରାମର୍ଶ' },
-        { en: 'Preconception counselling', or: 'ଗର୍ଭଧାରଣ ପୂର୍ବ ପରାମର୍ଶ' },
-        { en: 'Infertility consultation', or: 'ବନ୍ଧ୍ୟତା ପରାମର୍ଶ' },
-        { en: 'PCOS / PCOD', or: 'PCOS / PCOD' },
-        { en: 'Menstrual disorders', or: 'ଋତୁସ୍ରାବ ସମସ୍ୟା' },
-        { en: 'Menopause', or: 'ରଜୋନିବୃତ୍ତି' },
-        { en: 'Postnatal care', or: 'ପ୍ରସବ ପରବର୍ତ୍ତୀ ଯତ୍ନ' },
+        { en: 'Laparoscopy', or: 'ଲାପ୍ରୋସ୍କୋପି' },
+        { en: 'High-risk obstetrics', or: 'ଉଚ୍ଚ ଆଶଙ୍କାଯୁକ୍ତ ପ୍ରସୂତି' },
+        { en: 'Infertility', or: 'ବନ୍ଧ୍ୟତା' },
+        { en: 'Overall women’s health', or: 'ସାମଗ୍ରିକ ମହିଳା ସ୍ୱାସ୍ଥ୍ୟ' },
       ],
-      approval: {
-        status: 'draft',
-        source: BRIEF,
-        note: 'Proposed services. Delivery, caesarean and surgery are deliberately omitted until scope and location are confirmed.',
-      },
+      approval: PROFILE,
     },
     affiliations: [
       {
-        label: { en: 'Consultant, Jagannath Hospital, Bhubaneswar', or: 'ପରାମର୍ଶଦାତା, ଜଗନ୍ନାଥ ହସ୍ପିଟାଲ, ଭୁବନେଶ୍ୱର' },
-        approval: { status: 'pending', source: 'Reported association (project brief)' },
+        label: { en: 'Mother & Child Care, Saheed Nagar — Mon, Tue & Wed', or: 'Mother & Child Care, ସହିଦ ନଗର — ସୋମ, ମଙ୍ଗଳ ଓ ବୁଧ' },
+        approval: LETTERHEAD,
+      },
+      {
+        label: { en: 'Jagannath Hospital, near Rupali Square — Thu, Fri & Sat', or: 'ଜଗନ୍ନାଥ ହସ୍ପିଟାଲ, ରୂପାଳି ଛକ ନିକଟ — ଗୁରୁ, ଶୁକ୍ର ଓ ଶନି' },
+        approval: LETTERHEAD,
       },
     ],
+    training: [],
     languages: null,
-    registration: null,
-    experience: null,
+    registration: { value: '12949', approval: LETTERHEAD },
+    experience: { value: { en: '24 years', or: '୨୪ ବର୍ଷ' }, approval: PROFILE },
   },
   {
     slug: 'biswajit-mishra',
-    name: 'Dr. Biswajit Mishra',
+    name: 'Dr. Bishwajit Mishra',
     initials: 'BM',
-    portrait: null,
+    portrait: { value: '/assets/doctors/bishwajit-mishra.jpg', approval: PROFILE_PHOTO },
     speciality: 'child-health',
     schemaSpecialty: 'Pediatric',
     displayTitle: {
@@ -83,15 +89,15 @@ export const DOCTORS: DoctorProfile[] = [
     },
     summary: {
       value: {
-        en: 'Paediatric consultation for newborns, infants, children and adolescents — with an emphasis on preventive care, growth and family guidance.',
-        or: 'ନବଜାତ, ଛୋଟ ଶିଶୁ, ପିଲା ଓ କିଶୋରଙ୍କ ପାଇଁ ଶିଶୁରୋଗ ପରାମର୍ଶ — ପ୍ରତିରୋଧମୂଳକ ଯତ୍ନ, ବୃଦ୍ଧି ଓ ପରିବାର ମାର୍ଗଦର୍ଶନ ଉପରେ ଗୁରୁତ୍ୱ ଦେଇ।',
+        en: 'Paediatrician with 25 years of experience and Professor of Paediatrics at Hi-Tech Medical College — general paediatrics, vaccination, neonatology and critical care.',
+        or: '୨୫ ବର୍ଷର ଅଭିଜ୍ଞତା ସମ୍ପନ୍ନ ଶିଶୁରୋଗ ବିଶେଷଜ୍ଞ ଏବଂ ହାଇଟେକ୍ ମେଡିକାଲ କଲେଜରେ ଶିଶୁରୋଗ ପ୍ରଫେସର — ସାଧାରଣ ଶିଶୁରୋଗ, ଟୀକାକରଣ, ନବଜାତ ଶିଶୁ ଚିକିତ୍ସା ଓ ଗୁରୁତର ଯତ୍ନ।',
       },
-      approval: { status: 'draft', source: BRIEF, note: 'Final wording requires doctor approval.' },
+      approval: PROFILE,
     },
     biography: {
       value: [
         {
-          en: 'Dr. Biswajit Mishra provides paediatric consultation for newborns, infants, children and adolescents, with an emphasis on preventive care, growth and family guidance.',
+          en: 'Dr. Bishwajit Mishra provides paediatric consultation for newborns, infants, children and adolescents, with an emphasis on preventive care, growth and family guidance.',
           or: 'ଡା. ବିଶ୍ୱଜିତ୍ ମିଶ୍ର ନବଜାତ, ଛୋଟ ଶିଶୁ, ପିଲା ଓ କିଶୋରଙ୍କ ପାଇଁ ଶିଶୁରୋଗ ପରାମର୍ଶ ଦିଅନ୍ତି, ପ୍ରତିରୋଧମୂଳକ ଯତ୍ନ, ବୃଦ୍ଧି ଓ ପରିବାର ମାର୍ଗଦର୍ଶନ ଉପରେ ଗୁରୁତ୍ୱ ଦେଇ।',
         },
         {
@@ -102,42 +108,54 @@ export const DOCTORS: DoctorProfile[] = [
       approval: { status: 'draft', source: BRIEF, note: 'Proposed bio — final wording requires doctor approval.' },
     },
     qualifications: {
-      value: { en: 'MBBS, MD (Paediatrics)', or: 'MBBS, MD (ଶିଶୁରୋଗ)' },
-      approval: {
-        status: 'pending',
-        source: 'Reported in earlier research; MD (Paediatrics) appears in the Odisha clinical establishments register',
-        note: 'Confirm with certificates. A DCH was also listed on one directory site.',
+      value: {
+        en: 'MBBS, MD (Paediatrics), SCB Medical College — Gold Medalist',
+        or: 'MBBS, MD (ଶିଶୁରୋଗ), SCB ମେଡିକାଲ କଲେଜ — ସ୍ୱର୍ଣ୍ଣପଦକ ପ୍ରାପ୍ତ',
       },
+      approval: PROFILE, // letterhead (MBBS, MD, gold medal) + profile details (SCB Medical College)
     },
     expertise: {
       value: [
-        { en: 'Newborn and infant care', or: 'ନବଜାତ ଓ ଛୋଟ ଶିଶୁ ଯତ୍ନ' },
-        { en: 'Childhood illnesses', or: 'ପିଲାଦିନର ରୋଗ' },
+        { en: 'General paediatrics', or: 'ସାଧାରଣ ଶିଶୁରୋଗ ଚିକିତ୍ସା' },
         { en: 'Vaccination', or: 'ଟୀକାକରଣ' },
-        { en: 'Nutrition', or: 'ପୋଷଣ' },
-        { en: 'Growth and development', or: 'ବୃଦ୍ଧି ଓ ବିକାଶ' },
-        { en: 'Respiratory concerns', or: 'ଶ୍ୱାସ ସମ୍ବନ୍ଧୀୟ ସମସ୍ୟା' },
-        { en: 'Allergies', or: 'ଆଲର୍ଜି' },
-        { en: 'Adolescent health', or: 'କିଶୋର ସ୍ୱାସ୍ଥ୍ୟ' },
-        { en: 'Parenting guidance', or: 'ପିଲା ପାଳନ ମାର୍ଗଦର୍ଶନ' },
+        { en: 'Neonatology', or: 'ନବଜାତ ଶିଶୁ ଚିକିତ୍ସା' },
+        { en: 'Paediatric critical care', or: 'ଶିଶୁ ଗୁରୁତର ଯତ୍ନ' },
       ],
-      approval: { status: 'draft', source: BRIEF, note: 'Proposed services — requires doctor approval.' },
+      approval: PROFILE,
     },
     affiliations: [
       {
-        label: { en: 'Jagannath Hospital, Bhubaneswar', or: 'ଜଗନ୍ନାଥ ହସ୍ପିଟାଲ, ଭୁବନେଶ୍ୱର' },
-        approval: { status: 'pending', source: 'Reported association (project brief)' },
+        label: { en: 'Mother & Child Care, Saheed Nagar — Mon, Tue & Wed', or: 'Mother & Child Care, ସହିଦ ନଗର — ସୋମ, ମଙ୍ଗଳ ଓ ବୁଧ' },
+        approval: LETTERHEAD,
+      },
+      {
+        label: { en: 'Jagannath Hospital, near Rupali Square — Thu, Fri & Sat', or: 'ଜଗନ୍ନାଥ ହସ୍ପିଟାଲ, ରୂପାଳି ଛକ ନିକଟ — ଗୁରୁ, ଶୁକ୍ର ଓ ଶନି' },
+        approval: LETTERHEAD,
+      },
+    ],
+    training: [
+      {
+        label: {
+          en: 'Professor, Department of Paediatrics, Hi-Tech Medical College, Bhubaneswar',
+          or: 'ପ୍ରଫେସର, ଶିଶୁରୋଗ ବିଭାଗ, ହାଇଟେକ୍ ମେଡିକାଲ କଲେଜ, ଭୁବନେଶ୍ୱର',
+        },
+        approval: PROFILE,
+      },
+      {
+        label: { en: 'Trained in NALS (Neonatal Advanced Life Support)', or: 'NALS (ନବଜାତ ଶିଶୁ ଉନ୍ନତ ଜୀବନ ସହାୟତା) ରେ ପ୍ରଶିକ୍ଷିତ' },
+        approval: LETTERHEAD,
+      },
+      {
+        label: { en: 'Instructor, East Zone PALS (Paediatric Advanced Life Support)', or: 'ପ୍ରଶିକ୍ଷକ, ପୂର୍ବାଞ୍ଚଳ PALS (ଶିଶୁ ଉନ୍ନତ ଜୀବନ ସହାୟତା)' },
+        approval: LETTERHEAD,
       },
       {
         label: { en: 'Member, IAP Neonatology Chapter', or: 'ସଦସ୍ୟ, IAP ନବଜାତ ଶିଶୁ ଚିକିତ୍ସା ଶାଖା' },
-        approval: { status: 'pending', source: 'Reported previously', note: 'Requires current confirmation.' },
+        approval: { status: 'pending', source: 'Reported previously', note: 'Not on the letterhead — requires confirmation.' },
       },
     ],
     languages: null,
-    registration: {
-      value: '12655',
-      approval: { status: 'pending', source: 'Reported previously', note: 'Verify before publishing.' },
-    },
-    experience: null,
+    registration: { value: '12655', approval: LETTERHEAD },
+    experience: { value: { en: '25 years', or: '୨୫ ବର୍ଷ' }, approval: PROFILE },
   },
 ];

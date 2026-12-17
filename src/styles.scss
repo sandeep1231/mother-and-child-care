@@ -108,6 +108,7 @@ body {
 
 html[lang='or'] body {
   font-family: $font-odia;
+  font-weight: 500; // Odia strokes are thin at 400 — 500 reads better on phones
   line-height: 1.8;
 }
 
@@ -131,7 +132,7 @@ p {
 }
 
 ::selection {
-  background: rgba($blush, 0.6);
+  background: rgba($peach, 0.55);
 }
 
 :focus-visible {
@@ -249,8 +250,28 @@ html[lang='or'] .eyebrow {
 }
 
 .section-head {
+  position: relative;
+  isolation: isolate;
   max-width: 44rem;
   margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+
+  // a soft warm glow behind each section heading
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -2.5rem;
+    left: -3rem;
+    width: 14rem;
+    height: 11rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba($peach, 0.28), transparent);
+    pointer-events: none;
+  }
+
+  .section--teal &::before {
+    background: radial-gradient(closest-side, rgba($sage, 0.18), transparent);
+  }
 
   &--center {
     margin-inline: auto;
@@ -259,6 +280,67 @@ html[lang='or'] .eyebrow {
     .eyebrow {
       justify-content: center;
     }
+
+    &::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Icon badge — the site's two-tone icon treatment. An arch (echoing the logo and
+// portraits) in a soft tint, the icon in teal, and a small warm accent dot.
+// ---------------------------------------------------------------------------
+.icon-badge {
+  --badge-size: 3.25rem;
+  --badge-bg: #{$sage-soft};
+  --badge-fg: #{$teal};
+  --badge-dot: #{$peach};
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--badge-size);
+  height: calc(var(--badge-size) * 1.12);
+  border-radius: $radius-arch-sm;
+  background: linear-gradient(160deg, $white 0%, var(--badge-bg) 70%);
+  color: var(--badge-fg);
+  font-size: calc(var(--badge-size) * 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba($teal, 0.08),
+    0 10px 20px -14px rgba($teal, 0.55);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 18%;
+    right: 14%;
+    width: calc(var(--badge-size) * 0.16);
+    height: calc(var(--badge-size) * 0.16);
+    border-radius: 50%;
+    background: var(--badge-dot);
+  }
+
+  &--blush {
+    --badge-bg: #{$blush-soft};
+  }
+
+  &--peach {
+    --badge-bg: #{$peach-soft};
+    --badge-dot: #{$teal};
+  }
+
+  &--white {
+    background: $white;
+  }
+
+  &--sm {
+    --badge-size: 2.5rem;
+  }
+
+  &--lg {
+    --badge-size: 4rem;
   }
 }
 

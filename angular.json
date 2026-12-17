@@ -40,6 +40,7 @@
               "node_modules/@fontsource/playfair-display/500.css",
               "node_modules/@fontsource/playfair-display/500-italic.css",
               "node_modules/@fontsource/noto-sans-oriya/400.css",
+              "node_modules/@fontsource/noto-sans-oriya/500.css",
               "node_modules/@fontsource/noto-sans-oriya/600.css",
               "src/styles.scss"
             ],

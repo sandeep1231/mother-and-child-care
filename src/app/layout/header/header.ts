@@ -34,7 +34,7 @@ export class Header {
   protected readonly condensed = signal(false);
 
   protected readonly links: { path: string; label: TranslationKey; exact?: boolean; mobileOnly?: boolean }[] = [
-    { path: '/', label: 'nav.home', exact: true },
+    { path: '/', label: 'nav.home', exact: true, mobileOnly: true }, // the logo links home on desktop
     { path: '/about', label: 'nav.about' },
     { path: '/doctors', label: 'nav.doctors' },
     { path: '/womens-health', label: 'nav.womensHealth' },

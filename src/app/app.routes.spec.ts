@@ -10,8 +10,8 @@ const PAGES: [path: string, heading: RegExp][] = [
   ['/', /first heartbeat/i],
   ['/about', /grows with your family/i],
   ['/doctors', /personal touch/i],
-  ['/doctors/sanghamitra-satpathy', /Sanghamitra Satpathy/],
-  ['/doctors/biswajit-mishra', /Biswajit Mishra/],
+  ['/doctors/sanghamitra-satpathy', /Sanghamitra Satapathy/],
+  ['/doctors/biswajit-mishra', /Bishwajit Mishra/],
   ['/womens-health', /woman’s life/i],
   ['/maternity-care', /during and after pregnancy/i],
   ['/child-health', /grow healthy/i],
@@ -49,12 +49,18 @@ describe('routes', () => {
     });
   }
 
-  it('never shows unverified credentials', async () => {
+  it('shows letterhead-approved credentials but never unverified ones', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/doctors/biswajit-mishra');
     await harness.fixture.whenStable();
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.textContent).not.toContain('12655'); // unverified registration hidden
-    expect(el.textContent).not.toContain('MBBS'); // unverified qualifications hidden
+    expect(el.textContent).toContain('Dr. Bishwajit Mishra');
+    expect(el.textContent).toContain('12655'); // registration from the clinic letterhead
+    expect(el.textContent).toContain('SCB Medical College');
+    expect(el.textContent).toContain('25 years');
+    expect(el.textContent).toContain('Hi-Tech Medical College');
+    expect(el.textContent).toContain('PALS');
+    expect(el.textContent).not.toContain('IAP'); // pending membership stays hidden
+    expect(el.textContent).not.toContain('works closely with parents'); // draft biography stays hidden
   });
 });

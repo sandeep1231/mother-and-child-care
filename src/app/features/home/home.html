@@ -19,6 +19,10 @@
             <app-icon name="arrow-right" />
           </a>
         </div>
+        <p class="hero__meta">
+          <span><app-icon name="geo-alt" /> {{ clinic.locality | loc }}</span>
+          <span><app-icon name="calendar3" /> {{ 'home.heroMetaDays' | t }}</span>
+        </p>
       </div>
       <div class="col-lg-6 col-xl-5 offset-xl-1">
         <figure class="hero__art">
@@ -41,14 +45,17 @@
   </div>
 </section>
 
-<!-- Trust strip -->
-<section class="trust" [attr.aria-label]="'home.eyebrow' | t">
+<!-- Facts band: confirmed facts only (letterhead), no ratings -->
+<section class="facts-band" [attr.aria-label]="'home.factsLabel' | t">
   <div class="container">
-    <ul class="trust__list">
-      @for (item of trust; track item.label) {
-        <li class="trust__item">
-          <span class="trust__icon" aria-hidden="true"><app-icon [name]="item.icon" /></span>
-          {{ item.label | t }}
+    <ul class="facts-band__list">
+      @for (item of facts; track item.title) {
+        <li class="facts-band__item">
+          <span class="icon-badge" [class]="'icon-badge--' + item.tone" aria-hidden="true"><app-icon [name]="item.icon" /></span>
+          <span>
+            <span class="facts-band__title">{{ item.title | t }}</span>
+            <span class="facts-band__text">{{ item.text | t }}</span>
+          </span>
         </li>
       }
     </ul>
@@ -68,7 +75,7 @@
       @for (card of specialities; track card.route) {
         <div class="col-lg-6">
           <article class="speciality" [class]="'speciality--' + card.tone">
-            <span class="speciality__icon" aria-hidden="true"><app-icon [name]="card.icon" /></span>
+            <span class="icon-badge icon-badge--white icon-badge--lg speciality__icon" aria-hidden="true"><app-icon [name]="card.icon" /></span>
             <h3 class="speciality__title">
               <a [routerLink]="card.route">{{ card.title | t }}</a>
             </h3>
@@ -184,7 +191,7 @@
       </div>
       <div class="col-lg-5 d-flex flex-column gap-4">
         <a class="tool-link tool-link--sage" routerLink="/vaccination">
-          <span class="tool-link__icon" aria-hidden="true"><app-icon name="shield-plus" /></span>
+          <span class="icon-badge icon-badge--white" aria-hidden="true"><app-icon name="shield-plus" /></span>
           <span>
             <span class="tool-link__title">{{ 'home.toolVaccinationTitle' | t }}</span>
             <span class="tool-link__text">{{ 'home.toolVaccinationText' | t }}</span>
@@ -192,7 +199,7 @@
           <app-icon class="tool-link__arrow" name="arrow-up-right" />
         </a>
         <a class="tool-link tool-link--blush" routerLink="/growth-development">
-          <span class="tool-link__icon" aria-hidden="true"><app-icon name="graph-up-arrow" /></span>
+          <span class="icon-badge icon-badge--white" aria-hidden="true"><app-icon name="graph-up-arrow" /></span>
           <span>
             <span class="tool-link__title">{{ 'home.toolGrowthTitle' | t }}</span>
             <span class="tool-link__text">{{ 'home.toolGrowthText' | t }}</span>

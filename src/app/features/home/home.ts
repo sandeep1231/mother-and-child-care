@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CLINIC } from '../../core/config/clinic.config';
 import { ContactLinksService } from '../../core/contact/contact-links.service';
-import { TranslatePipe } from '../../core/i18n/i18n.pipes';
+import { LocalizePipe, TranslatePipe } from '../../core/i18n/i18n.pipes';
 import { TranslationKey } from '../../core/i18n/translations.en';
 import { SeoService } from '../../core/seo/seo.service';
 import { clinicSchema } from '../../core/seo/structured-data';
@@ -25,6 +26,7 @@ import { ServiceCard } from '../../shared/ui/service-card';
   imports: [
     RouterLink,
     TranslatePipe,
+    LocalizePipe,
     Icon,
     Reveal,
     SectionHeading,
@@ -52,10 +54,14 @@ export class Home {
   protected readonly faqs = [...this.repo.faqs('clinic'), ...this.repo.faqs('visit')].slice(0, 5);
   protected readonly gallery = this.repo.gallery();
 
-  protected readonly trust: { icon: string; label: TranslationKey }[] = [
-    { icon: 'heart-pulse', label: 'home.trust1' },
-    { icon: 'patch-check', label: 'home.trust2' },
-    { icon: 'house-heart', label: 'home.trust3' },
+  protected readonly clinic = CLINIC;
+
+  /** Confirmed facts (letterhead + doctor profile details) — keep in step with doctors.data.ts and clinic.config.ts. */
+  protected readonly facts: { icon: string; tone: 'sage' | 'blush' | 'peach'; title: TranslationKey; text: TranslationKey }[] = [
+    { icon: 'people', tone: 'sage', title: 'home.fact1Title', text: 'home.fact1Text' },
+    { icon: 'flower1', tone: 'blush', title: 'home.fact2Title', text: 'home.fact2Text' },
+    { icon: 'patch-check', tone: 'peach', title: 'home.fact3Title', text: 'home.fact3Text' },
+    { icon: 'calendar3', tone: 'sage', title: 'home.fact4Title', text: 'home.fact4Text' },
   ];
 
   protected readonly journey: { title: TranslationKey; text: TranslationKey; icon: string }[] = [

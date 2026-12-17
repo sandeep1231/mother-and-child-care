@@ -10,7 +10,7 @@ import { Icon } from './icon';
   imports: [RouterLink, LocalizePipe, TranslatePipe, Icon],
   template: `
     <a class="topic-card" [class.topic-card--blush]="topic().tone === 'blush'" [routerLink]="'/' + topic().id">
-      <span class="topic-card__icon" aria-hidden="true"><app-icon [name]="topic().icon" /></span>
+      <span class="icon-badge" [class.icon-badge--blush]="topic().tone === 'blush'" aria-hidden="true"><app-icon [name]="topic().icon" /></span>
       <span class="topic-card__body">
         <span class="topic-card__title">{{ topic().eyebrow | loc }}</span>
         <span class="topic-card__text">{{ topic().intro | loc }}</span>
@@ -57,22 +57,6 @@ import { Icon } from './icon';
           transform: translateY(-3px);
         }
       }
-    }
-
-    .topic-card__icon {
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      width: 3rem;
-      height: 3rem;
-      border-radius: 50%;
-      background: $sage-soft;
-      color: $teal;
-      font-size: 1.25rem;
-    }
-
-    .topic-card--blush .topic-card__icon {
-      background: $blush-soft;
     }
 
     .topic-card__body {

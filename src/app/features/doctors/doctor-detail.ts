@@ -49,6 +49,9 @@ export class DoctorDetail {
   protected readonly registration = computed(() => visibleField(this.doctor()?.registration));
   protected readonly languages = computed(() => visibleField(this.doctor()?.languages));
   protected readonly experience = computed(() => visibleField(this.doctor()?.experience));
+  protected readonly training = computed(() =>
+    (this.doctor()?.training ?? []).filter((a) => isVisible(a.approval)),
+  );
   protected readonly affiliations = computed(() =>
     (this.doctor()?.affiliations ?? []).filter((a) => isVisible(a.approval)),
   );

@@ -12,33 +12,33 @@
   gap: 0.6rem;
   height: 100%;
   min-height: 17rem;
-  padding: 1.75rem;
+  padding: 2rem 1.85rem 1.75rem;
   border-radius: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
   color: $charcoal;
   text-decoration: none;
   overflow: hidden;
   isolation: isolate;
   transition:
     transform 0.35s $ease,
-    box-shadow 0.35s $ease;
+    box-shadow 0.35s $ease,
+    border-color 0.35s $ease;
 
-  &::after {
-    // soft corner circle behind the index number
+  // a thin tone line along the top edge — the only colour on the card besides the badge
+  &::before {
     content: '';
     position: absolute;
-    right: -3rem;
-    top: -3rem;
-    width: 8.5rem;
-    height: 8.5rem;
-    border-radius: 50%;
-    background: rgba($white, 0.55);
-    z-index: -1;
-    transition: transform 0.5s $ease;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--tone, #{$sage});
+    opacity: 0.7;
   }
 
   &:hover {
     text-decoration: none;
     color: $charcoal;
+    border-color: rgba($teal, 0.2);
     box-shadow: $shadow-soft;
 
     .service-card__more .icon {
@@ -49,56 +49,34 @@
   @include motion-safe {
     &:hover {
       transform: translateY(-4px);
-
-      &::after {
-        transform: scale(1.12);
-      }
     }
   }
 
   &--sage {
-    background: $sage-soft;
+    --tone: #{$sage};
   }
 
   &--blush {
-    background: $blush-soft;
+    --tone: #{$blush};
   }
 
   &--ivory {
-    background: $white;
-    border: 1px solid $line;
-
-    &::after {
-      background: $sage-soft;
-    }
+    --tone: #{$peach};
   }
 }
 
 .service-card__index {
   position: absolute;
-  top: 1.5rem;
+  top: 1.6rem;
   right: 1.75rem;
   font-family: $font-display;
   font-style: italic;
-  font-size: 1.05rem;
-  color: rgba($teal, 0.55);
+  font-size: 1rem;
+  color: rgba($teal, 0.4);
 }
 
 .service-card__icon {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin-bottom: 0.75rem;
-  border-radius: 50%;
-  background: $white;
-  color: $teal;
-  font-size: 1.35rem;
-  box-shadow: 0 6px 16px -10px rgba($teal, 0.6);
-}
-
-.service-card--ivory .service-card__icon {
-  background: $sage-soft;
+  margin-bottom: 0.9rem;
 }
 
 .service-card__title {

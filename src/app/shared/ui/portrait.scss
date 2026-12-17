@@ -13,9 +13,11 @@
   background: $blush-soft;
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 30%; // keep faces clear of the arch's curved top
   }
 
   &--child {
@@ -56,12 +58,25 @@
   letter-spacing: 0.04em;
 }
 
-.portrait--compact .portrait__initials {
-  width: 3rem;
-  height: 3rem;
-  font-size: 1.1rem;
-  border: 0;
-  background: transparent;
+// Compact (small round) placeholder: a clean white disc with the monogram — the
+// concentric arches only read well at full portrait size.
+.portrait--compact {
+  background: $white;
+  box-shadow:
+    inset 0 0 0 1.5px rgba($teal, 0.18),
+    0 10px 20px -14px rgba($teal, 0.5);
+
+  .portrait__placeholder {
+    background: none;
+  }
+
+  .portrait__initials {
+    width: auto;
+    height: auto;
+    font-size: 1.15rem;
+    border: 0;
+    background: transparent;
+  }
 }
 
 .portrait__label {

@@ -87,7 +87,10 @@ export interface DoctorProfile {
   biography: Approvable<LocalizedText[]>;
   qualifications: Approvable<LocalizedText>;
   expertise: Approvable<LocalizedText[]>;
+  /** Where the doctor consults. */
   affiliations: Credential[];
+  /** Specialist training, certifications and teaching roles. */
+  training: Credential[];
   /** Hidden unless confirmed — never invented. */
   languages: Approvable<LocalizedText> | null;
   registration: Approvable<string> | null;

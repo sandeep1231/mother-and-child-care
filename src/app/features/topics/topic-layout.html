@@ -27,7 +27,7 @@
           <div class="topic-main">
             @if (service(); as s) {
               <div class="covers" [class.covers--blush]="t.tone === 'blush'">
-                <span class="covers__icon" aria-hidden="true"><app-icon [name]="s.icon" /></span>
+                <span class="icon-badge icon-badge--white icon-badge--lg" aria-hidden="true"><app-icon [name]="s.icon" /></span>
                 <div>
                   <p class="eyebrow">{{ 'topic.coversEyebrow' | t }}</p>
                   <h2 class="covers__title">{{ s.title | loc }}</h2>
